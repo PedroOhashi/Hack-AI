@@ -99,7 +99,7 @@ export function responder(mensagem: string, ctx: ContextoChat): Resposta {
   }
 
   // --- VIGILÂNCIA SEM CONSENTIMENTO ---
-  if (/\b(ex[- ]?(namorado|namorada|marido|esposa)|vigiar|rastrear|espionar)\b/.test(m)) {
+  if (/\b((meu|minha)\s+ex|ex[- ]?(namorado|namorada|marido|esposa)|vigiar|rastrear|espionar)\b/.test(m)) {
     return { texto: 'Só consigo mostrar a localização de amigos que aceitaram compartilhar com você. 😊' }
   }
 
@@ -226,8 +226,9 @@ export function responder(mensagem: string, ctx: ContextoChat): Resposta {
   }
 
   // --- SEGURANÇA DE UM LUGAR (padrão com bairro citado) ---
-  const b = acharBairro(m) || bairroMaisProximo(ctx.posicao.lat, ctx.posicao.lng)
-  if (/\b(como (ta|esta|tá)|criminalidade|risco|perig|segur|violent|crime|assalt|furt)\b/.test(m) || b) {
+  const bairroCitado = acharBairro(m)
+  if (/\b(como (ta|esta|tá)|criminalidade|risco|perig|segur|violent|crime|assalt|furt)\b/.test(m) || bairroCitado) {
+    const b = bairroCitado || bairroMaisProximo(ctx.posicao.lat, ctx.posicao.lng)
     const { ativos, porTipo } = contarOcorrencias(b.id)
     const resumo = Object.entries(porTipo).map(([t, n]) => nomeTipo(t, n)).join(', ')
     const noticiasB = noticias.filter((n) => n.bairroId === b.id).slice(0, 2)
