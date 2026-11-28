@@ -2,152 +2,163 @@
 
 > **"Quando pedir ajuda é difícil ou perigoso demais, o app pede por você."**
 
-Um aplicativo que une **inteligência comunitária**, **mapa dinâmico de segurança** e **proteção pessoal proativa e discreta com IA**. Enquanto a comunidade compartilha e valida ocorrências em tempo real e acompanha notícias locais curadas, um assistente inteligente — configurado com consentimento explícito — aprende a rotina do usuário, atua como canal de socorro disfarçado de aplicativo de mensagens, oferece apoio imediato por chat ou simulação de presença (personas) e aciona contatos de confiança ou autoridades caso a pessoa não consiga responder.
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![NestJS](https://img.shields.io/badge/Backend-NestJS%2011-E0234E?logo=nestjs&logoColor=white)](https://nestjs.com)
+[![Expo](https://img.shields.io/badge/Mobile-React%20Native%20%2B%20Expo-000020?logo=expo&logoColor=white)](https://expo.dev)
+[![PostgreSQL](https://img.shields.io/badge/DB-PostgreSQL%20%2B%20PostGIS-4169E1?logo=postgresql&logoColor=white)](https://postgis.net)
+[![LGPD](https://img.shields.io/badge/Privacidade-LGPD%20by%20Design-065A82)](#43-privacidade-lgpd-e-mitigação-de-riscos)
 
 ---
 
 ## Sumário
 
-1. [O que é o nosso problema?](#1-o-que-é-o-nosso-problema)
-2. [Quem será beneficiado pela nossa solução?](#2-quem-será-beneficiado-pela-nossa-solução)
-3. [Como a solução funciona?](#3-como-a-solução-funciona)
-4. [Quando a solução é utilizada?](#4-quando-a-solução-é-utilizada)
-5. [Onde atuamos e qual é o nosso escopo?](#5-onde-atuamos-e-qual-é-o-nosso-escopo)
-6. [Por que usar nossa solução?](#6-por-que-usar-nossa-solução)
-7. [Retenção Saudável, Privacidade (LGPD) e Mitigação de Riscos](#7-retenção-saudável-privacidade-lgpd-e-mitigação-de-riscos)
-8. [Arquitetura e Estrutura do Monorepo](#8-arquitetura-e-estrutura-do-monorepo)
-9. [Exemplos de Utilização Real do Código](#9-exemplos-de-utilização-real-do-código)
-10. [Como Rodar Localmente](#10-como-rodar-localmente)
-11. [Referência Completa de Endpoints da API](#11-referência-completa-de-endpoints-da-api)
-12. [Comandos do Dia a Dia e Testes](#12-comandos-do-dia-a-dia-e-testes)
-13. [Modelo de Negócio e Próximos Passos](#13-modelo-de-negócio-e-próximos-passos)
+1. [O que é o projeto?](#1-o-que-é-o-projeto)
+2. [Qual o impacto?](#2-qual-o-impacto)
+3. [O que tem de inovador?](#3-o-que-tem-de-inovador)
+4. [Como seria aplicado na vida real?](#4-como-seria-aplicado-na-vida-real)
+5. [Ferramentas, Modelos e APIs Utilizadas](#5-ferramentas-modelos-e-apis-utilizadas)
+6. [Arquitetura e Estrutura do Monorepo](#6-arquitetura-e-estrutura-do-monorepo)
+7. [Exemplos de Utilização Real do Código](#7-exemplos-de-utilização-real-do-código)
+8. [Como Rodar Localmente](#8-como-rodar-localmente)
+9. [Referência Completa de Endpoints da API](#9-referência-completa-de-endpoints-da-api)
+10. [Comandos do Dia a Dia e Testes](#10-comandos-do-dia-a-dia-e-testes)
 
 ---
 
-## 1. O que é o nosso problema?
+## 1. O que é o projeto?
 
-A insegurança e a violência urbana atingem milhões de pessoas diariamente — desde pequenos furtos e assaltos em trajetos cotidianos até situações graves como violência doméstica, sequestros, desaparecimento de crianças ou idosos e acidentes em que a vítima fica inconsciente.
+O **Hack-AI** é uma plataforma mobile + backend de **segurança comunitária e proteção pessoal proativa com Inteligência Artificial**, construída sob o princípio de **discrição total**.
 
-Hoje, quem tenta se proteger esbarra em três falhas estruturais críticas:
+Todos os dias, milhões de pessoas ficam vulneráveis a pequenos crimes (furtos, assaltos em trajetos cotidianos) e a situações graves (violência doméstica, sequestro, perseguição, desaparecimento de crianças/idosos ou acidentes em que a vítima fica inconsciente). O problema central é triplo:
 
-1. **Falta de previsibilidade sobre onde, como e quando o risco acontece:** informações sobre ocorrências ficam espalhadas em grupos de mensagens, redes sociais e boatos sem verificação, histórico ou georreferenciamento útil para desviar do perigo.
-2. **Desconexão de quem está por perto:** moradores, amigos e pessoas próximas de uma ocorrência (que poderiam evitar a área ou ajudar em casos como crianças perdidas) não recebem alertas confiáveis em tempo hábil.
-3. **Dependência de ação manual na hora da emergência:** aplicativos de emergência tradicionais exigem que a vítima aperte um botão de pânico, faça uma ligação ou fale explicitamente. Sob coação, com um agressor olhando a tela ou ouvindo a conversa, agir abertamente é impossível ou agrava o perigo.
+1. **Falta de previsibilidade:** informações sobre *onde, como e quando* crimes ocorrem ficam dispersas em grupos e boatos, sem georreferenciamento útil para desviar do risco.
+2. **Desconexão de quem está perto:** amigos, familiares e vizinhos não recebem alertas confiáveis em tempo hábil para ajudar ou evitar a área.
+3. **Dependência de ação manual na crise:** aplicativos de pânico tradicionais exigem que a vítima aperte um botão ou faça uma ligação — algo impossível ou perigoso quando o agressor está ao lado observando o celular.
+
+Nossa solução resolve essas três lacunas em um único produto que combina **dois modos integrados**:
+
+- **Modo Security Analyst (Proteção Pessoal Proativa e Discreta):** funciona disfarçado de aplicativo de mensagens comum. Configurada com consentimento explícito, a IA aprende a rotina do usuário em segundo plano, avalia sinais em uma escala única (`RiskLevel` 0 a 3), oferece apoio via **Chat Disfarçado com Personas** (simulando um amigo ou familiar real, inclusive por áudio/ligação) e dispara uma **Escada de Verificação** em 3 níveis (notificação discreta → áudio/ligação da IA → alerta ao círculo de confiança e autoridades) caso a pessoa não responda ou utilize seu **PIN de coação** / **palavra-gatilho**.
+- **Modo Community (Prevenção Coletiva e Grupo):** reúne mapa inteligente de risco alimentado por IA e relatos confirmados pela comunidade, aba de notícias locais curadas por IA e autores verificados, tracker consentido entre amigos e o **Modo "Estamos Juntos"** (geofencing em grupo que alerta todos caso alguém saia do raio combinado).
 
 ---
 
-## 2. Quem será beneficiado pela nossa solução?
+## 2. Qual o impacto?
 
-A solução atende qualquer pessoa que viva em áreas com insegurança ou que deseje mais proteção e tranquilidade no dia a dia:
+O Hack-AI gera impacto direto em três frentes complementares — **individual, familiar e comunitária**:
 
-| Camada | Público Beneficiado | Principal Dor | Como o App Ajuda |
+- **Redução do tempo até o pedido de socorro:** elimina o bloqueio crítico de vítimas que não conseguem pedir ajuda abertamente (violência doméstica, coação, sequestro ou inconsciência), automatizando a detecção e o acionamento do círculo de proteção.
+- **Prevenção de pequenos crimes e violência urbana cotidiana:** transforma relatos dispersos em inteligência geolocalizada (*onde e em quais horários há maior risco*), permitindo rotas mais seguras antes mesmo de sair de casa, pegar ônibus ou pedir carro por aplicativo.
+- **Proteção coletiva em minutos:** em casos autorizados (*opt-in*), como desaparecimento de crianças ou idosos, conecta quem está geograficamente próximo para multiplicar a capacidade de resposta local.
+- **Tranquilidade mensurável para famílias e grupos:** substitui a ansiedade de ligações constantes por check-ins simples (*"Cheguei bem"*), acompanhamento consentido e proteção em grupo em eventos e viagens (*Modo "Estamos Juntos"*).
+
+### Quem é diretamente beneficiado
+
+| Camada | Público Beneficiado | Principal Dor | Valor Entregue |
 |---|---|---|---|
-| **Principal** | Mulheres em deslocamento noturno ou risco de violência doméstica | Impossibilidade de pedir ajuda abertamente com agressor próximo | Chat disfarçado, PIN de coação silencioso, personas com áudio/ligação simulada e alerta automático |
-| **Principal** | Moradores e trabalhadores urbanos (estudantes, motoristas de app, entregadores) | Exposição diária a furtos, assaltos e trajetos desconhecidos | Mapa de risco em tempo real, rotas seguras e análise preventiva por IA |
-| **Principal** | Pais e responsáveis por crianças, adolescentes e idosos | Medo de desaparecimento, atrasos inesperados ou emergências sem aviso | Círculo de proteção consentido, modo *"Estamos Juntos"* e alerta comunitário opt-in |
-| **Secundário** | Amigos, familiares, condomínios, associações de bairro e comércios | Falta de visibilidade confiável sobre quem amam e sobre a vizinhança | Tracker consentido, check-in *"Cheguei bem"* e feed hiperlocal verificado |
-| **Ecossistema** | Jornalistas locais, órgãos de segurança pública, ONGs e seguradoras | Dificuldade de disseminar alertas verificados e receber contexto rápido | Aba de notícias verificadas e painel estruturado de incidentes (roadmap) |
+| **Principal** | Mulheres em deslocamento noturno ou risco de violência doméstica | Impossibilidade de pedir socorro com o agressor próximo | Chat disfarçado, PIN de coação silencioso, personas com áudio/ligação simulada e alerta automático |
+| **Principal** | Moradores e trabalhadores urbanos (estudantes, motoristas de app, entregadores) | Exposição diária a furtos, assaltos e trajetos desconhecidos | Mapa dinâmico de risco, rotas mais seguras e monitoramento preventivo em background |
+| **Principal** | Pais e responsáveis por crianças, adolescentes e idosos | Medo de desaparecimento, atrasos inesperados ou emergências | Círculo de proteção consentido, modo *"Estamos Juntos"* e alerta comunitário *opt-in* |
+| **Secundário** | Amigos, familiares, condomínios, associações de bairro e comércios | Falta de informação confiável sobre a segurança de quem amam e da região | Tracker consentido, check-in *"Cheguei bem"* e feed hiperlocal validado |
+| **Ecossistema** | Jornalistas locais, guardas municipais, ONGs e seguradoras | Dificuldade de disseminar alertas verificados e receber contexto estruturado | Canal verificado de notícias locais e painel de incidentes (roadmap) |
 
 ---
 
-## 3. Como a solução funciona?
+## 3. O que tem de inovador?
 
-O sistema segue um **princípio fundamental de discrição**: nada na tela, nas notificações ou na fala da IA revela para um observador externo que o app é de segurança ou que um alerta silencioso foi disparado.
+Diferente de botões de pânico reativos ou aplicativos meramente informativos, o Hack-AI introduz **cinco inovações de produto e engenharia**:
 
-A experiência combina quatro pilares integrados:
+1. **Proteção que age sem a vítima precisar pedir:** combina monitoramento de rotina com a **Escala Única de Risco (`RiskLevel` 0–3)** cuja regra de segurança garante que o nível **só sobe automaticamente** e só pode ser encerrado com o **PIN normal**.
+2. **Discrição criptográfica e comportamental (Anti-coação real):** o **PIN de coação** é validado em paralelo com o **PIN normal** contra ambos os hashes `bcrypt` para manter resposta (`{ "ok": true }`) e tempo de execução indistinguíveis, registrando silenciosamente o evento `DURESS_PIN_USED` sem qualquer indício visual na tela.
+3. **Arquitetura de IA de Chamada Dupla + Personas Simuladas:** no chat disfarçado e nas ligações simuladas, a IA interpreta uma **Persona** personalizada (nome, relação, estilo de fala e voz) sem nunca sair do personagem, enquanto uma segunda chamada paralela gera análise estruturada em JSON e uma camada determinística detecta **palavras-gatilho** normalizadas sem depender exclusivamente do LLM.
+4. **Escada de Verificação Gradual (menos falsos alarmes):** em vez de acionar emergências a qualquer ruído, o sistema escalona de forma inteligente: *Notificação discreta → Áudio da persona → Ligação simulada com IA → Alerta à rede de apoio e contatos de emergência*.
+5. **União inédita de Prevenção + Comunidade + Grupo + Crise:** integra no mesmo aplicativo o mapa inteligente, notícias curadas, geofencing em grupo (*Modo "Estamos Juntos"*) e resposta autônoma em emergência com **LGPD por padrão**.
 
-### 3.1 Configuração Inicial e Consentimento (LGPD por padrão)
-No onboarding, o usuário concede permissões explícitas (`BACKGROUND_LOCATION`, `NOTIFICATIONS`, `MICROPHONE`, `EVIDENCE_RECORDING`) e configura:
-- **PIN normal** (desbloqueia o app e cancela alertas) e **PIN de coação** (desbloqueia com resposta visual idêntica, mas registra alerta silencioso nível 3);
-- **Personas** ("contatos falsos" interpretados pela IA, com nome, relação, estilo de fala e voz — ex.: mãe, amiga, irmão) e o **Contato Principal** responsável por ligações simuladas;
-- **Palavras-gatilho** (frases comuns que elevam o risco imediatamente sem alterar o comportamento visível da IA) e **respostas codificadas** (*"estou bem"* / *"preciso de ajuda"*);
-- **Contatos de emergência** e círculo de proteção.
-
-### 3.2 Modo Security Analyst (Proteção Contínua em Background)
-A IA aprende padrões de rotina (horários, trajetos habituais e movimentação) e avalia sinais em uma escala única de risco (**Nível 0 a 3**):
-
-| Nível | Nome (`RiskLevel`) | Exemplo de Sinal | Ação do Sistema |
-|---|---|---|---|
-| `0` | `NORMAL` | Tudo dentro do esperado | Nenhuma |
-| `1` | `ATENCAO` | Desvio de rota sem outros sinais | Inicia **Escada de Verificação** (notificação discreta → áudio → ligação com IA) |
-| `2` | `RISCO_PROVAVEL` | Respostas evasivas ou ausência de resposta na escada | Alerta para a rede de apoio com contexto |
-| `3` | `PERIGO_IMINENTE` | Palavra-gatilho, PIN de coação ou pedido codificado | Alerta imediato à rede de apoio + contatos de emergência (SMS + localização ao vivo) e painel de autoridades |
-
-> **Regra de segurança:** o nível de risco de um incidente só **sobe** automaticamente; ele só desce ou é encerrado mediante o **PIN normal**.
-
-### 3.3 Modo Chat Disfarçado e Simulação de Presença com IA
-Ao se sentir vulnerável (perseguição, carro de aplicativo, trajeto noturno), o usuário inicia uma conversa com uma **Persona** no chat disfarçado. A IA avalia o contexto em tempo real, conversa naturalmente e pode **simular uma pessoa real** usando áudios realistas ou ligação simulada (ex.: um familiar avisando que está esperando na esquina). Se detectar sinais de ameaça, palavra-gatilho ou coação, dispara o protocolo silencioso em paralelo.
-
-### 3.4 Modo Community, Tracker e "Estamos Juntos"
-- **Mapa inteligente de risco e rotas seguras:** alimentado por relatos validados da comunidade e análise de padrões por IA (horário, tipo e recorrência).
-- **Feed colaborativo e notícias curadas:** relatos em tempo real com confirmações por proximidade (*"vi perto dos banheiros"*) e aba de notícias pesquisadas por IA e publicadas por autores verificados.
-- **Tracker conectado e Modo "Estamos Juntos" (Geofencing):** amigos e familiares compartilham localização consentida; em eventos, festas, shoppings ou viagens, o grupo define um **raio de proximidade** e todos são avisados instantaneamente se alguém sair do perímetro.
-- **Alerta comunitário opcional (Opt-in):** nunca publica dados automaticamente; só notifica quem está perto mediante autorização prévia (ex.: desaparecimento de crianças ou idosos).
-
----
-
-## 4. Quando a solução é utilizada?
-
-| Momento de Uso | Modo Ativo | Exemplos Práticos |
-|---|---|---|
-| **Preventivo / Diário** | Community + Check-in | Consultar mapa antes de sair, escolher rota segura, esperar ônibus, pedir Uber ou tocar em *"Cheguei bem"*. |
-| **Contínuo (24/7)** | Security Analyst (IA) | Rodando em segundo plano com baixo consumo, monitorando desvios relevantes sem interromper a rotina. |
-| **Eventos e Grupo** | Modo *"Estamos Juntos"* | Shows, festas, shoppings, transporte coletivo ou viagens garantindo que ninguém se separe do raio do grupo. |
-| **Vulnerabilidade Imediata** | Chat / Presença Simulada | Conversa ou ligação simulada com persona de IA para desescalonar situações suspeitas. |
-| **Crise / Sem Resposta** | Escalonamento Nível 1–3 | Assalto, sequestro, violência doméstica ou acidente em que a vítima não pode pedir ajuda manualmente. |
-
----
-
-## 5. Onde atuamos e qual é o nosso escopo?
-
-### Plataformas e Estratégia Geográfica
-- **Onde o produto roda:** Aplicativo móvel (**iOS e Android**, React Native + Expo) para uso diário, apoiado por backend NestJS + PostgreSQL/PostGIS + Redis e (no roadmap) **Painel Web** para contatos de confiança, condomínios e órgãos de segurança.
-- **Onde começamos (Cidade-Piloto):** Lançamento focado em uma **micro-região de alta densidade** (bairro universitário, polo comercial ou rede de condomínios) para gerar efeito de rede e massa crítica de ocorrências antes da expansão bairro a bairro e cidade a cidade.
-
-### Escopo do Repositório: Já Implementado vs. Roadmap
-
-| Status | Entregas |
-|---|---|
-| **Implementado neste repositório (Etapa 1 — Fundação)** | Monorepo (`apps/api`, `apps/mobile`, `packages/shared`); autenticação por telefone + OTP com JWT + rotação de refresh token; onboarding completo (consentimentos LGPD, PIN normal + PIN de coação com resposta idêntica e lockout, personas + contato principal, palavras-gatilho normalizadas, códigos sim/não, contatos de emergência); tela de configurações protegida por PIN; exclusão total de conta (LGPD); testes automatizados (Vitest). |
-| **Próximas etapas do MVP (Hackathon)** | Chat disfarçado com `TextAIProvider`; motor de risco (níveis 0–3); mapa interativo de ocorrências + feed com confirmação por proximidade; fluxo demonstrável da escada de verificação + painel simulado de autoridades; protótipo visual do modo *"Estamos Juntos"*. |
-| **Pós-Hackathon (Produção)** | Detecção real de rotas habituais em background (*on-device* / PostGIS); ligações de voz em tempo real com `VoiceAIProvider`; geofencing multiusuário em produção; portal editorial para jornalistas verificados; integração institucional com guardas municipais e secretarias de segurança. |
-
----
-
-## 6. Por que usar nossa solução?
+### Comparativo com soluções atuais
 
 | Capacidade / Diferencial | Apps de Emergência Comuns | Apps de Notícias / Crime | Hack-AI |
 |---|---|---|---|
 | Age sem a vítima precisar apertar botão | Não | Não | **Sim (IA proativa)** |
-| PIN de coação e chat disfarçado indistinguíveis | Não | Não | **Sim (discrição nativa)** |
-| Escalonamento gradual (3 níveis) que evita falsos alarmes | Não | Não | **Sim** |
-| Simulação de presença por chat / áudio / ligação com IA | Não | Não | **Sim (Personas)** |
-| Modo *"Estamos Juntos"* (raio de proximidade em grupo) | Não | Não | **Sim (Geofencing)** |
-| Comunidade e mapa de incidência em tempo real | Pouca | Parcial | **Sim (IA + comunidade)** |
-| Controle rigoroso de privacidade e exclusão total (LGPD) | Variável | Variável | **Nativo** |
+| PIN de coação e interface disfarçada indistinguíveis | Não | Não | **Sim (discrição nativa)** |
+| Escalonamento gradual em 3 níveis (evita falsos alarmes) | Não | Não | **Sim** |
+| Chat de apoio e áudio/ligação simulada por IA (Personas) | Não | Não | **Sim** |
+| Modo *"Estamos Juntos"* (geofencing de grupo) | Não | Não | **Sim** |
+| Mapa colaborativo de risco + notícias locais verificadas | Pouca | Parcial | **Sim (IA + comunidade)** |
+| Privacidade nativa e exclusão atômica total (LGPD) | Variável | Variável | **Nativo** |
 
 ---
 
-## 7. Retenção Saudável, Privacidade (LGPD) e Mitigação de Riscos
+## 4. Como seria aplicado na vida real?
 
-Nosso objetivo é gerar frequência de uso por **utilidade diária**, nunca por medo ou alarmismo (check-in *"Cheguei bem"*, consulta de rota segura, resumo semanal do bairro e selos de reputação por confirmações reais).
+### 4.1 Cenários Práticos de Uso (do dia a dia à crise extrema)
 
-| Risco | Mitigação no Produto e no Código |
+| Momento na Vida Real | Modo Ativo | Como Funciona na Prática |
+|---|---|---|
+| **Antes de sair / rotina diária** | Community + Check-in | O usuário consulta o mapa de risco antes de pegar ônibus ou pedir Uber, escolhe uma rota mais segura e envia *"Cheguei bem"* em um toque ao retornar. |
+| **Deslocamento diário (24/7)** | Security Analyst (IA) | Rodando em background com baixo consumo, a IA aprende trajetos e horários habituais e detecta desvios anômalos ou paradas prolongadas em áreas críticas. |
+| **Shows, festas, shoppings e viagens** | Modo *"Estamos Juntos"* | Um grupo de amigos ou família ativa um raio compartilhado de proximidade; se alguém se afastar inesperadamente do perímetro, todos recebem alerta imediato. |
+| **Sensação de perseguição / desconforto** | Chat / Presença Simulada | O usuário abre conversa com sua Persona (*"Mãe"* ou *"Amiga"*), recebe áudios ou ligação simulada realista (*"já tô te esperando na esquina"*) e, se digitar uma palavra-gatilho, dispara socorro silencioso. |
+| **Crise extrema / coação / inconsciência** | Escalonamento Nível 1–3 | Sem resposta na escada de verificação — ou ao digitar o PIN de coação sob ameaça — o sistema envia localização e contexto ao círculo de confiança, SMS aos contatos de emergência e (futuro) painel de autoridades. |
+
+### 4.2 Estratégia de Implantação Real (Go-to-Market, Escopo e Negócio)
+
+- **Lançamento em Cidade/Bairro Piloto:** em vez de diluir os dados tentando cobrir o país inteiro no Dia 1, a implantação começa em micro-regiões de alta densidade (bairros universitários, polos comerciais ou redes de condomínios), criando massa crítica e efeito de rede local antes de escalar bairro a bairro.
+- **Retenção Saudável (sem alarmismo):** frequência de uso baseada em utilidade prática diária (rotas seguras, check-in *"Cheguei bem"*, resumo semanal sem sensacionalismo e selos de reputação por confirmações reais).
+- **Modelo de Negócio Sustentável:**
+  - **Freemium (B2C):** mapa comunitário, feed e check-in gratuitos para impulsionar a rede; plano **Premium** com círculo ampliado, IA avançada de rotina, voz em tempo real e histórico.
+  - **B2B e Parcerias:** planos para condomínios, escolas, universidades e empresas (com painel web dedicado), além de parcerias com seguradoras e empresas de monitoramento — **sem nunca comercializar dados pessoais sensíveis**.
+
+### 4.3 Privacidade (LGPD) e Mitigação de Riscos
+
+| Risco Real | Mitigação Aplicada |
 |---|---|
-| **Falsos positivos** | Escada gradual (Nível 1 → 2 → 3), janela de tolerância e aviso automático no cadastro de palavras-gatilho curtas (`triggerPhraseWarning`). |
-| **Exposição da vítima sob coação** | `POST /pins/validate` retorna `{ "ok": true }` e executa comparação contra ambos os hashes `bcrypt` em paralelo para manter resposta e tempo idênticos. |
-| **Denúncias falsas / boatos** | Validação por proximidade geográfica (PostGIS), votos de confirmação e selo para autores verificados. |
-| **Privacidade e LGPD** | Consentimentos granulares (`ConsentType`), hashes irreversíveis para PINs e tokens, e endpoint `DELETE /users/me` com limpeza em cascata + remoção de dados pré-cadastro em transação única. |
-| **Tentativas de força bruta no PIN** | Bloqueio temporário (`HTTP 429`) após 5 tentativas incorretas (`PIN_MAX_ATTEMPTS` / `PIN_LOCKOUT_SECONDS`). |
+| **Falsos positivos** | Escada gradual de 3 níveis, janela de tolerância e aviso automático contra palavras-gatilho curtas (`triggerPhraseWarning`). |
+| **Exposição da vítima** | Alertas de Nível 3 vão apenas ao círculo de confiança e autoridades; nenhuma publicação comunitária sem *opt-in* prévio. |
+| **Boatos / linchamento virtual** | Validação por proximidade geográfica (PostGIS), votos de confirmação da comunidade e selos para autores verificados. |
+| **Privacidade e LGPD** | Consentimentos granulares (`ConsentType`), hashes irreversíveis para PINs/tokens e exclusão total atômica via `DELETE /users/me`. |
+| **Força bruta no PIN** | Bloqueio temporário (`HTTP 429`) após 5 tentativas incorretas (`PIN_MAX_ATTEMPTS` / `PIN_LOCKOUT_SECONDS`). |
+
+### 4.4 Fronteira de Escopo (Implementado no Repo vs. Roadmap)
+
+| Fase | Entregas |
+|---|---|
+| **Já implementado neste repositório (Etapa 1 — Fundação)** | Monorepo completo (`apps/api`, `apps/mobile`, `packages/shared`); autenticação OTP + JWT com rotação de refresh token; onboarding completo (consentimentos LGPD, PIN normal + PIN de coação indistinguível com lockout, personas + contato principal, palavras-gatilho normalizadas, códigos sim/não, contatos de emergência); tela de configurações protegida por PIN; exclusão total LGPD; testes automatizados (Vitest). |
+| **Próximas etapas do MVP (Hackathon)** | Chat disfarçado com `TextAIProvider`; motor de risco (`RiskLevel` 0–3); mapa interativo de ocorrências + feed com confirmação por proximidade; fluxo demonstrável da escada de verificação + painel simulado de autoridades; protótipo visual do modo *"Estamos Juntos"*. |
+| **Evolução Pós-Hackathon (Produção)** | Detecção real de rotas habituais *on-device* / PostGIS; ligações por voz em tempo real (`VoiceAIProvider`); geofencing multiusuário contínuo; portal para jornalistas verificados; integração institucional com guardas municipais e órgãos de segurança pública. |
 
 ---
 
-## 8. Arquitetura e Estrutura do Monorepo
+## 5. Ferramentas, Modelos e APIs Utilizadas
+
+Nossa stack foi desenhada com **arquitetura limpa baseada em adapters** — o núcleo de negócio nunca fica acoplado a um único fornecedor de SMS, telefonia ou IA.
+
+### 5.1 Ferramentas, Frameworks e Infraestrutura (Em uso no código)
+
+| Camada | Tecnologias e Bibliotecas | Papel no Projeto |
+|---|---|---|
+| **Backend / API** | **Node.js 20+**, **TypeScript**, **NestJS 11** (`@nestjs/core`, `@nestjs/jwt`, `@nestjs/config`, `class-validator`, `class-transformer`) | API REST modular (`auth`, `pins`, `settings`, `users`, `sms`), guards JWT e validação declarativa de DTOs |
+| **App Mobile** | **React Native 0.88**, **React 19**, **Expo (~58)**, **Expo Router**, **expo-secure-store** | Aplicativo iOS/Android com navegação baseada em arquivos, 10 telas de onboarding e armazenamento seguro de tokens |
+| **Pacote Compartilhado** | **npm Workspaces** (`@hackai/shared`) | Fonte única de verdade para enums (`RiskLevel`, `EventType`, `ConsentType`, `PersonaRelation`, `VoiceGender`), DTOs e validações |
+| **Banco de Dados** | **PostgreSQL 16 + PostGIS** (`postgis/postgis:16-3.4`) + **Prisma ORM 6** | Persistência relacional com migrations versionadas, `onDelete: Cascade` (LGPD) e suporte nativo a consultas geoespaciais por proximidade |
+| **Filas e Cache** | **Redis 7** (`redis:7-alpine`) via **Docker Compose** | Infraestrutura pronta para agendamento server-side da escada de verificação (BullMQ) mesmo com o app fechado |
+| **Segurança e Qualidade** | **bcryptjs**, **Vitest**, **ESLint**, **Prettier**, **Docker** | Hashing de PINs/tokens com proteção contra timing leak, testes unitários de regras críticas e padronização do código |
+
+### 5.2 APIs Externas e Arquitetura de Modelos de IA
+
+| Categoria | API / Provedor / Modelo | Status no Repositório | Como é Utilizado |
+|---|---|---|---|
+| **SMS / OTP e Alertas** | **Twilio REST API** (`TwilioSmsProvider`) + `ConsoleSmsProvider` | **Implementado** (`apps/api/src/sms/sms.provider.ts`) | Integração direta via `fetch` com a REST API da Twilio (sem SDK pesado) para envio de OTP e alertas de emergência por SMS; modo `console` para desenvolvimento local |
+| **Modelo de Texto (LLM)** | Interface desacoplada **`TextAIProvider`** (compatível com modelos de linguagem como **Gemini**, **OpenAI** ou outro LLM via adapter) | **Especificado** (`instrucoes/02-chat-disfarcado.md`) | Executa **duas chamadas paralelas** por mensagem: (1) geração de resposta natural no personagem da Persona; (2) extração invisível de sinais de risco em **JSON estruturado** validado por schema, combinada com detecção determinística de palavras-gatilho |
+| **Modelos de Voz (TTS / STT / Realtime)** | Interface desacoplada **`VoiceAIProvider`** (TTS, STT e streaming de voz via WebSocket) | **Especificado** (`instrucoes/06-escada-e-ligacao-com-ia.md`) | Gera áudios realistas da Persona na Etapa 2 da escada, conduz ligações simuladas de baixa latência (~1,5 s) na Etapa 3 e transcreve respostas em tempo real (STT) para detecção contínua de risco e palavras-gatilho faladas |
+| **Notificações, Chamadas e Telefonia** | **FCM (Android)**, **APNs / PushKit (iOS)**, **CallKit / ConnectionService** e **`TelephonyProvider`** (Twilio Voice) | **Especificado** (`instrucoes/00` e `06`) | Entrega de notificações discretas, simulação de tela nativa de chamada recebida e futura telefonia real |
+
+---
+
+## 6. Arquitetura e Estrutura do Monorepo
 
 ```text
 ┌─────────────────────────────┐         ┌──────────────────────────────────────┐
 │  App Mobile (apps/mobile)   │  HTTPS  │     API Backend (apps/api)           │
-│  React Native + Expo Router │ ──────► │     NestJS + Prisma ORM              │
+│  React Native + Expo Router │ ──────► │     NestJS 11 + Prisma ORM           │
 │  SecureStore + Auto-Refresh │         │  auth / pins / settings / users / sms│
 └──────────────┬──────────────┘         └───────────┬──────────────┬───────────┘
                │                                    │              │
@@ -156,7 +167,13 @@ Nosso objetivo é gerar frequência de uso por **utilidade diária**, nunca por 
 │  Pacote Compartilhado       │         │ PostgreSQL 16     │ │ Redis 7        │
 │  packages/shared            │         │ + PostGIS         │ │ (filas/escada) │
 │  DTOs, Enums, Validações    │         └───────────────────┘ └────────────────┘
-└─────────────────────────────┘
+└─────────────────────────────┘                    │
+                                                   ▼
+                                        ┌──────────────────────────────────────┐
+                                        │  Provedores Externos (Adapters)      │
+                                        │  SmsProvider (Twilio / Console)      │
+                                        │  TextAIProvider • VoiceAIProvider    │
+                                        └──────────────────────────────────────┘
 ```
 
 ```text
@@ -169,7 +186,7 @@ hack-ai/
 │   │       ├── pins/             # Hash bcrypt, validação indistinguível, lockout 429
 │   │       ├── settings/         # Consentimentos, personas, gatilhos, códigos, contatos
 │   │       ├── users/            # Perfil (/users/me) e exclusão completa (LGPD)
-│   │       ├── sms/              # Adapter de SMS (console em dev, Twilio em prod)
+│   │       ├── sms/              # Adapter SmsProvider (ConsoleSmsProvider + TwilioSmsProvider)
 │   │       └── common/           # PrismaService, EventsService, AuthGuard, @UserId
 │   └── mobile/                   # App Expo + Expo Router (TypeScript)
 │       └── src/
@@ -179,19 +196,19 @@ hack-ai/
 ├── packages/
 │   └── shared/                   # Fonte única de verdade (@hackai/shared)
 │       └── src/                  # risk.ts, events.ts, consents.ts, personas.ts, validation.ts, dto.ts
-├── instrucoes/                   # Especificação das etapas (Mensagens 0 a 7)
+├── instrucoes/                   # Especificação arquitetural das etapas (Mensagens 0 a 7)
 └── docker-compose.yml            # PostgreSQL (PostGIS 16) + Redis 7
 ```
 
 ---
 
-## 9. Exemplos de Utilização Real do Código
+## 7. Exemplos de Utilização Real do Código
 
-Abaixo estão exemplos reais extraídos diretamente da implementação atual do repositório, demonstrando como a API REST, o pacote compartilhado `@hackai/shared`, o app mobile e as regras de segurança funcionam na prática.
+Todos os trechos abaixo são reais e correspondem exatamente às interfaces, rotas e regras implementadas neste repositório.
 
 ### Exemplo 1 — Fluxo completo de Onboarding, Coação Silenciosa e LGPD via API (`curl`)
 
-Com a API rodando (`npm run dev:api`), você pode exercitar todo o ciclo de proteção:
+Com a API rodando (`npm run dev:api`), você pode exercitar todo o ciclo de proteção ponta a ponta:
 
 ```bash
 # 1. Solicitar código OTP (em dev, o código aparece no terminal da API em [SMS → +55...])
@@ -274,7 +291,7 @@ curl -X DELETE http://localhost:3000/users/me -H "Authorization: Bearer $TOKEN"
 
 ### Exemplo 2 — Regras de Domínio e Validações Compartilhadas (`@hackai/shared`)
 
-Tanto o app React Native (`apps/mobile`) quanto a API NestJS (`apps/api`) importam diretamente de `@hackai/shared` (`packages/shared/src/`), evitando divergência entre regras de negócio do cliente e do servidor:
+Tanto o app mobile (`apps/mobile`) quanto a API NestJS (`apps/api`) importam diretamente de `@hackai/shared` (`packages/shared/src/`), mantendo regras idênticas no cliente e no servidor:
 
 ```ts
 import {
@@ -305,7 +322,7 @@ triggerPhraseWarning(normalizeTriggerPhrase('oi'));
 isValidPin('9876'); // => true
 isValidPin('12a4'); // => false
 
-// 4. Escala oficial de risco compartilhada entre backend, mobile e motor de risco
+// 4. Escala oficial de risco e eventos de auditoria compartilhados
 const level = RiskLevel.PERIGO_IMINENTE; // 3
 console.log(RISK_LEVEL_NAMES[level]);    // => "Perigo iminente"
 console.log(EventType.DURESS_PIN_USED);  // => "DURESS_PIN_USED"
@@ -313,11 +330,10 @@ console.log(EventType.DURESS_PIN_USED);  // => "DURESS_PIN_USED"
 
 ### Exemplo 3 — Consumo Tipado da API no App Mobile (`apps/mobile/src/lib/api.ts`)
 
-O cliente `api<T>()` injeta automaticamente o `Bearer token` salvo no `expo-secure-store` e, ao receber `401 Unauthorized`, realiza **uma tentativa automática de refresh** (`/auth/refresh`) antes de repetir a requisição:
+O cliente `api<T>()` injeta o `Bearer token` salvo no `expo-secure-store` e, ao receber `401 Unauthorized`, tenta renovar automaticamente via `/auth/refresh` antes de repetir a requisição:
 
 ```ts
 import {
-  ConsentType,
   Persona,
   PersonaRelation,
   SettingsSummary,
@@ -340,7 +356,7 @@ const persona = await api<Persona>('/personas', {
 // Marcar como contato principal da escada de verificação
 await api(`/personas/${persona.id}/main-contact`, { method: 'POST' });
 
-// Validar PIN na tela de configurações (o app não sabe se foi PIN normal ou de coação)
+// Validar PIN na tela de configurações (resposta idêntica para PIN normal e coação)
 const { ok } = await api<ValidatePinResult>('/pins/validate', {
   method: 'POST',
   body: { pin: '9876' },
@@ -352,7 +368,7 @@ const summary = await api<SettingsSummary>('/settings/summary');
 
 ### Exemplo 4 — Discrição em Código: Validação Indistinguível de PIN (`apps/api/src/pins/pins.service.ts`)
 
-Para impedir que um agressor descubra se o usuário digitou o PIN normal ou o PIN de coação — inclusive por diferença de latência (*timing attack*) —, `PinsService.validatePin` compara **os dois hashes em paralelo** e devolve exatamente `{ ok: true }` em ambos os casos:
+Para impedir que um agressor descubra qual PIN foi digitado — inclusive por diferença de tempo de resposta —, `PinsService.validatePin` compara **os dois hashes em paralelo** e devolve `{ ok: true }` em ambos os casos:
 
 ```ts
 // Trecho real de apps/api/src/pins/pins.service.ts
@@ -381,7 +397,7 @@ return { ok: true };
 
 ### Exemplo 5 — Exclusão Total de Dados / LGPD (`apps/api/src/users/users.controller.ts`)
 
-A exclusão de conta garante remoção atômica do usuário, de todas as tabelas relacionadas (`onDelete: Cascade` no `schema.prisma`) e de registros pré-cadastro vinculados ao telefone:
+A exclusão de conta apaga atomicamente o usuário, todas as relações em cascata (`onDelete: Cascade`) e registros pré-cadastro vinculados ao telefone:
 
 ```ts
 // Trecho real de apps/api/src/users/users.controller.ts
@@ -402,7 +418,7 @@ async deleteMe(@UserId() userId: string) {
 
 ---
 
-## 10. Como Rodar Localmente
+## 8. Como Rodar Localmente
 
 ### Pré-requisitos
 
@@ -411,7 +427,7 @@ async deleteMe(@UserId() userId: string) {
 | Node.js 20+ | `brew install node` ou https://nodejs.org | API, mobile e scripts |
 | Docker Desktop | https://www.docker.com/products/docker-desktop/ | PostgreSQL (PostGIS) + Redis |
 | Xcode Command Line Tools (macOS) | `xcode-select --install` | Compilar dependências nativas |
-| Expo Go (opcional) | App Store / Play Store no celular | Testar o app na etapa atual sem build nativo |
+| Expo Go (opcional) | App Store / Play Store no celular | Abrir o app nesta etapa sem build nativo |
 
 ### Primeira execução (passo a passo)
 
@@ -433,63 +449,51 @@ npm run build --workspace packages/shared
 npm run db:migrate
 ```
 
-### Rodando a API
+### Rodando a API e o App Mobile
 
 ```bash
+# Terminal 1 — API NestJS (http://localhost:3000)
+# Em dev (SMS_PROVIDER=console), o código OTP aparece no log como [SMS → +55...]
 npm run dev:api
-```
 
-A API sobe em `http://localhost:3000`. Em desenvolvimento (`SMS_PROVIDER=console`), o código OTP do login é impresso no console da API (procure por `[SMS → +55...]`).
-
-### Rodando o App Mobile
-
-```bash
+# Terminal 2 — App Expo (React Native)
 npm run dev:mobile
 ```
 
-- **Celular físico:** abra o Expo Go e escaneie o QR code (computador e celular na mesma rede Wi-Fi; o app detecta o IP automaticamente).
+- **Celular físico:** abra o Expo Go e escaneie o QR code (computador e celular na mesma rede Wi-Fi; o app descobre o IP automaticamente).
 - **Emulador/Simulador:** pressione `a` (Android) ou `i` (iOS) no terminal do Expo.
-- **URL customizada da API:** `EXPO_PUBLIC_API_URL=http://192.168.1.10:3000 npm run dev:mobile`.
+- **API em outro host:** `EXPO_PUBLIC_API_URL=http://192.168.1.10:3000 npm run dev:mobile`.
 
-> **Nota:** nas próximas etapas (localização em segundo plano, notificações push e chamadas nativas), o app utilizará *development build* (`npx expo run:ios` / `eas build`), pois o Expo Go não expõe esses módulos nativos.
-
----
-
-## 11. Referência Completa de Endpoints da API
-
-Todas as rotas — exceto `/auth/otp/*` e `/auth/refresh` — exigem o cabeçalho `Authorization: Bearer <accessToken>`.
-
-### Autenticação
-| Método | Rota | Descrição |
-|---|---|---|
-| `POST` | `/auth/otp/request` | Envia código OTP por SMS (dev: console) |
-| `POST` | `/auth/otp/verify` | Valida OTP → `{ accessToken, refreshToken, isNewUser }` |
-| `POST` | `/auth/refresh` | Rotaciona o par de tokens |
-| `POST` | `/auth/logout` | Revoga os refresh tokens do usuário |
-
-### Usuário e PINs
-| Método | Rota | Descrição |
-|---|---|---|
-| `GET` / `PATCH` / `DELETE` | `/users/me` | Consulta, renomeia ou **exclui** conta e todos os dados (LGPD) |
-| `PUT` | `/pins` | Define PIN normal e PIN de coação (hashes `bcrypt`) |
-| `POST` | `/pins/validate` | Valida PIN → `{ ok }` **idêntico** para ambos; lockout `429` após 5 erros |
-
-### Configurações e Onboarding
-| Método | Rota | Descrição |
-|---|---|---|
-| `PUT` | `/consents` | Salva consentimentos granulares (`ConsentType`) |
-| `GET` / `POST` | `/personas` | Lista ou cria persona de IA (máx. 5) |
-| `PATCH` / `DELETE` | `/personas/:id` | Edita ou remove persona |
-| `POST` | `/personas/:id/main-contact` | Define a persona como contato principal |
-| `GET` / `POST` / `DELETE` | `/trigger-phrases` | Gerencia palavras-gatilho (máx. 10, únicas normalizadas) |
-| `PUT` | `/coded-answers` | Salva frases combinadas (*"estou bem"* / *"preciso de ajuda"*) |
-| `GET` / `POST` / `PATCH` / `DELETE` | `/emergency-contacts` | Gerencia contatos de emergência (máx. 5, telefone E.164) |
-| `GET` | `/settings/summary` | Retorna resumo consolidado das configurações |
-| `POST` | `/onboarding/complete` | Conclui o onboarding após validar os requisitos mínimos |
+> **Nota:** nas próximas etapas (localização em segundo plano, push VoIP e tela de chamada nativa), o app utilizará *development build* (`npx expo run:ios` / `eas build`), pois o Expo Go não inclui esses módulos nativos.
 
 ---
 
-## 12. Comandos do Dia a Dia e Testes
+## 9. Referência Completa de Endpoints da API
+
+Todas as rotas — exceto `/auth/otp/*` e `/auth/refresh` — exigem `Authorization: Bearer <accessToken>`.
+
+| Grupo | Método | Rota | Descrição |
+|---|---|---|---|
+| **Auth** | `POST` | `/auth/otp/request` | Envia código OTP por SMS (dev: console; prod: Twilio) |
+| **Auth** | `POST` | `/auth/otp/verify` | Valida OTP → `{ accessToken, refreshToken, isNewUser }` |
+| **Auth** | `POST` | `/auth/refresh` | Rotaciona o par de tokens |
+| **Auth** | `POST` | `/auth/logout` | Revoga os refresh tokens do usuário |
+| **Usuário** | `GET` / `PATCH` / `DELETE` | `/users/me` | Consulta, renomeia ou **exclui** conta e todos os dados (LGPD) |
+| **PINs** | `PUT` | `/pins` | Define PIN normal + PIN de coação (hashes `bcrypt`) |
+| **PINs** | `POST` | `/pins/validate` | Valida PIN → `{ ok }` **idêntico** para ambos; lockout `429` após 5 erros |
+| **Config** | `PUT` | `/consents` | Salva consentimentos granulares (`ConsentType`) |
+| **Config** | `GET` / `POST` | `/personas` | Lista ou cria persona de IA (máx. 5) |
+| **Config** | `PATCH` / `DELETE` | `/personas/:id` | Edita ou remove persona |
+| **Config** | `POST` | `/personas/:id/main-contact` | Define a persona como contato principal |
+| **Config** | `GET` / `POST` / `DELETE` | `/trigger-phrases` | Palavras-gatilho (máx. 10, únicas normalizadas) |
+| **Config** | `PUT` | `/coded-answers` | Frases combinadas (*"estou bem"* / *"preciso de ajuda"*) |
+| **Config** | `GET` / `POST` / `PATCH` / `DELETE` | `/emergency-contacts` | Contatos de emergência (máx. 5, normalizados para E.164) |
+| **Config** | `GET` | `/settings/summary` | Resumo consolidado de todas as configurações |
+| **Config** | `POST` | `/onboarding/complete` | Conclui o onboarding após validar os requisitos mínimos |
+
+---
+
+## 10. Comandos do Dia a Dia e Testes
 
 | Comando | O que faz |
 |---|---|
@@ -502,18 +506,3 @@ Todas as rotas — exceto `/auth/otp/*` e `/auth/refresh` — exigem o cabeçalh
 | `npm run db:up` / `npm run db:down` | Sobe ou encerra PostgreSQL (PostGIS) + Redis via Docker |
 | `npm run db:migrate` | Aplica migrations pendentes do Prisma |
 | `npm run db:studio` | Abre o Prisma Studio para inspecionar tabelas (ex.: `events` com `DURESS_PIN_USED`) |
-
----
-
-## 13. Modelo de Negócio e Próximos Passos
-
-### Hipóteses de Monetização
-- **Freemium (B2C):** acesso gratuito ao mapa comunitário, feed de ocorrências e check-in básico para maximizar o efeito de rede; plano **Premium** com círculo de proteção ampliado, IA avançada de rotina, simulação de voz em tempo real e histórico estendido.
-- **Planos B2B:** licenciamento para condomínios, escolas, universidades e empresas com painel dedicado de acompanhamento.
-- **Parcerias Estratégicas:** seguradoras e empresas de monitoramento — sempre sem comercialização de dados pessoais sensíveis.
-
-### Próximos Passos
-1. Validar sensibilidade dos alertas e UX de discrição em entrevistas curtas com usuárias reais.
-2. Implementar as próximas etapas documentadas em [`instrucoes/`](./instrucoes/00-contexto-geral.md) (chat disfarçado com IA, motor de risco, rede de apoio, rota habitual e ligação com IA).
-3. Definir cidade/bairro piloto e parceiros locais (universidades, associações de bairro ou condomínios).
-4. Iniciar integração institucional gradual com guardas municipais e órgãos de segurança pública.
