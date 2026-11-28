@@ -1,0 +1,137 @@
+[
+  {
+    "id": "boa-viagem",
+    "nome": "Boa Viagem",
+    "lat": -8.1297,
+    "lng": -34.9009,
+    "nivelRisco": "medio",
+    "indiceCriminalidade": 58,
+    "tendencia": "estavel",
+    "tiposMaisComuns": [
+      "furto",
+      "assalto",
+      "pouca_iluminacao"
+    ]
+  },
+  {
+    "id": "casa-forte",
+    "nome": "Casa Forte",
+    "lat": -8.037,
+    "lng": -34.925,
+    "nivelRisco": "baixo",
+    "indiceCriminalidade": 32,
+    "tendencia": "caindo",
+    "tiposMaisComuns": [
+      "furto",
+      "atividade_suspeita"
+    ]
+  },
+  {
+    "id": "gracas",
+    "nome": "Graças",
+    "lat": -8.04,
+    "lng": -34.9,
+    "nivelRisco": "baixo",
+    "indiceCriminalidade": 35,
+    "tendencia": "estavel",
+    "tiposMaisComuns": [
+      "furto",
+      "acidente"
+    ]
+  },
+  {
+    "id": "boa-vista",
+    "nome": "Boa Vista",
+    "lat": -8.058,
+    "lng": -34.891,
+    "nivelRisco": "alto",
+    "indiceCriminalidade": 71,
+    "tendencia": "subindo",
+    "tiposMaisComuns": [
+      "assalto",
+      "furto",
+      "area_deserta"
+    ]
+  },
+  {
+    "id": "santo-amaro",
+    "nome": "Santo Amaro",
+    "lat": -8.055,
+    "lng": -34.882,
+    "nivelRisco": "alto",
+    "indiceCriminalidade": 74,
+    "tendencia": "subindo",
+    "tiposMaisComuns": [
+      "assalto",
+      "tentativa_de_assalto",
+      "area_deserta"
+    ]
+  },
+  {
+    "id": "pina",
+    "nome": "Pina",
+    "lat": -8.089,
+    "lng": -34.885,
+    "nivelRisco": "medio",
+    "indiceCriminalidade": 55,
+    "tendencia": "estavel",
+    "tiposMaisComuns": [
+      "furto",
+      "assedio",
+      "pouca_iluminacao"
+    ]
+  },
+  {
+    "id": "madalena",
+    "nome": "Madalena",
+    "lat": -8.056,
+    "lng": -34.907,
+    "nivelRisco": "medio",
+    "indiceCriminalidade": 48,
+    "tendencia": "caindo",
+    "tiposMaisComuns": [
+      "furto",
+      "poste_apagado"
+    ]
+  },
+  {
+    "id": "varzea",
+    "nome": "Várzea",
+    "lat": -8.043,
+    "lng": -34.959,
+    "nivelRisco": "medio",
+    "indiceCriminalidade": 52,
+    "tendencia": "estavel",
+    "tiposMaisComuns": [
+      "furto",
+      "acidente",
+      "pouca_iluminacao"
+    ]
+  },
+  {
+    "id": "espinheiro",
+    "nome": "Espinheiro",
+    "lat": -8.043,
+    "lng": -34.894,
+    "nivelRisco": "baixo",
+    "indiceCriminalidade": 30,
+    "tendencia": "caindo",
+    "tiposMaisComuns": [
+      "furto"
+    ]
+  },
+  {
+    "id": "imbiribeira",
+    "nome": "Imbiribeira",
+    "lat": -8.107,
+    "lng": -34.91,
+    "nivelRisco": "medio",
+    "indiceCriminalidade": 50,
+    "tendencia": "estavel",
+    "tiposMaisComuns": [
+      "assalto",
+      "alagamento",
+      "furto"
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "al1",
+    "titulo": "Rota diferente às 19h",
+    "detalhe": "Resolvido na notificação",
+    "dataHora": "2026-11-26T16:03:11.349Z",
+    "etapaAlcancada": 1,
+    "status": "resolvido"
+  },
+  {
+    "id": "al2",
+    "titulo": "Horário de saída incomum",
+    "detalhe": "Confirmado pela palavra de segurança",
+    "dataHora": "2026-11-22T16:03:11.349Z",
+    "etapaAlcancada": 2,
+    "status": "resolvido"
+  },
+  {
+    "id": "al3",
+    "titulo": "Parada longa fora da rota",
+    "detalhe": "Usuária confirmou que estava tudo bem",
+    "dataHora": "2026-11-16T16:03:11.349Z",
+    "etapaAlcancada": 1,
+    "status": "resolvido"
+  },
+  {
+    "id": "al4",
+    "titulo": "Desvio de rota à noite",
+    "detalhe": "Contato de segurança confirmou que estava bem",
+    "dataHora": "2026-11-08T16:03:11.349Z",
+    "etapaAlcancada": 3,
+    "status": "resolvido"
+  }
+]

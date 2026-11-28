@@ -1,0 +1,159 @@
+{
+  "locais": [
+    {
+      "id": "casa",
+      "nome": "Casa",
+      "bairro": "Graças",
+      "lat": -8.0412,
+      "lng": -34.9005,
+      "icone": "casa"
+    },
+    {
+      "id": "trabalho",
+      "nome": "Trabalho",
+      "bairro": "Boa Vista",
+      "lat": -8.0601,
+      "lng": -34.888,
+      "icone": "trabalho"
+    },
+    {
+      "id": "academia",
+      "nome": "Academia",
+      "bairro": "Graças",
+      "lat": -8.038,
+      "lng": -34.8985,
+      "icone": "academia"
+    },
+    {
+      "id": "faculdade",
+      "nome": "Faculdade",
+      "bairro": "Várzea",
+      "lat": -8.049,
+      "lng": -34.951,
+      "icone": "faculdade"
+    }
+  ],
+  "semana": [
+    {
+      "dia": "segunda",
+      "agenda": [
+        {
+          "local": "casa",
+          "ate": "08:00"
+        },
+        {
+          "local": "trabalho",
+          "de": "09:00",
+          "ate": "18:00"
+        },
+        {
+          "local": "academia",
+          "de": "18:30",
+          "ate": "19:30"
+        },
+        {
+          "local": "casa",
+          "de": "20:00"
+        }
+      ]
+    },
+    {
+      "dia": "terca",
+      "agenda": [
+        {
+          "local": "casa",
+          "ate": "08:00"
+        },
+        {
+          "local": "trabalho",
+          "de": "09:00",
+          "ate": "18:00"
+        },
+        {
+          "local": "casa",
+          "de": "19:00"
+        }
+      ]
+    },
+    {
+      "dia": "quarta",
+      "agenda": [
+        {
+          "local": "casa",
+          "ate": "08:00"
+        },
+        {
+          "local": "trabalho",
+          "de": "09:00",
+          "ate": "18:00"
+        },
+        {
+          "local": "academia",
+          "de": "18:30",
+          "ate": "19:30"
+        },
+        {
+          "local": "casa",
+          "de": "20:00"
+        }
+      ]
+    },
+    {
+      "dia": "quinta",
+      "agenda": [
+        {
+          "local": "casa",
+          "ate": "08:00"
+        },
+        {
+          "local": "trabalho",
+          "de": "09:00",
+          "ate": "18:00"
+        },
+        {
+          "local": "faculdade",
+          "de": "19:00",
+          "ate": "22:00"
+        },
+        {
+          "local": "casa",
+          "de": "22:40"
+        }
+      ]
+    },
+    {
+      "dia": "sexta",
+      "agenda": [
+        {
+          "local": "casa",
+          "ate": "08:00"
+        },
+        {
+          "local": "trabalho",
+          "de": "09:00",
+          "ate": "18:00"
+        },
+        {
+          "local": "casa",
+          "de": "19:30"
+        }
+      ]
+    },
+    {
+      "dia": "sabado",
+      "agenda": [
+        {
+          "local": "casa"
+        }
+      ]
+    },
+    {
+      "dia": "domingo",
+      "agenda": [
+        {
+          "local": "casa"
+        }
+      ]
+    }
+  ]
+}

@@ -445,3 +445,15 @@ Hack-AI/
 - `/componentes` → vitrine visual com todos os componentes do design system
 - `/cascata` → simulador interativo dos 4 cenários da cascata de segurança
 - `/chat/disfarce` → acesso direto à tela de ligação falsa (sem barra de navegação)
+
+## 📱 Versão mobile (Expo)
+
+A pasta `mobile/` contém o Guardião portado para **React Native + Expo** (mesmo conteúdo, telas reais de app). Para testar:
+
+```bash
+cd mobile
+npx expo start        # escaneie o QR com o Expo Go no celular
+npx expo start --web  # prévia no navegador (mapa estilizado de fallback)
+```
+
+Detalhes e aviso sobre o mapa nativo em [`docs/testar-no-celular.md`](docs/testar-no-celular.md).

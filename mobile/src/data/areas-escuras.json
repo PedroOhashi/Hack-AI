@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ae1",
+    "nome": "Rua dos Navegantes",
+    "bairroId": "boa-viagem",
+    "nivel": "muito_escura",
+    "pontos": [
+      [
+        -8.131066,
+        -34.903638
+      ],
+      [
+        -8.126635,
+        -34.90468
+      ]
+    ],
+    "confirmacoes": 39
+  },
+  {
+    "id": "ae2",
+    "nome": "Av. Conde da Boa Vista",
+    "bairroId": "casa-forte",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.032611,
+        -34.924311
+      ],
+      [
+        -8.028457,
+        -34.927638
+      ]
+    ],
+    "confirmacoes": 19
+  },
+  {
+    "id": "ae3",
+    "nome": "Rua da Aurora",
+    "bairroId": "gracas",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.035114,
+        -34.901206
+      ],
+      [
+        -8.033076,
+        -34.897834
+      ]
+    ],
+    "confirmacoes": 21
+  },
+  {
+    "id": "ae4",
+    "nome": "Av. Agamenon Magalhães",
+    "bairroId": "boa-vista",
+    "nivel": "muito_escura",
+    "pontos": [
+      [
+        -8.056244,
+        -34.89507
+      ],
+      [
+        -8.054003,
+        -34.898677
+      ]
+    ],
+    "confirmacoes": 9
+  },
+  {
+    "id": "ae5",
+    "nome": "Rua do Hospício",
+    "bairroId": "santo-amaro",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.050937,
+        -34.887629
+      ],
+      [
+        -8.048388,
+        -34.885209
+      ]
+    ],
+    "confirmacoes": 6
+  },
+  {
+    "id": "ae6",
+    "nome": "Av. Domingos Ferreira",
+    "bairroId": "pina",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.08222,
+        -34.877938
+      ],
+      [
+        -8.080168,
+        -34.874544
+      ]
+    ],
+    "confirmacoes": 25
+  },
+  {
+    "id": "ae7",
+    "nome": "Rua Amélia",
+    "bairroId": "madalena",
+    "nivel": "muito_escura",
+    "pontos": [
+      [
+        -8.051443,
+        -34.911234
+      ],
+      [
+        -8.048698,
+        -34.914229
+      ]
+    ],
+    "confirmacoes": 10
+  },
+  {
+    "id": "ae8",
+    "nome": "Av. Caxangá",
+    "bairroId": "varzea",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.050178,
+        -34.956729
+      ],
+      [
+        -8.047431,
+        -34.958522
+      ]
+    ],
+    "confirmacoes": 38
+  },
+  {
+    "id": "ae9",
+    "nome": "Rua Benfica",
+    "bairroId": "espinheiro",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.048827,
+        -34.892335
+      ],
+      [
+        -8.044882,
+        -34.890321
+      ]
+    ],
+    "confirmacoes": 19
+  },
+  {
+    "id": "ae10",
+    "nome": "Av. Norte",
+    "bairroId": "imbiribeira",
+    "nivel": "muito_escura",
+    "pontos": [
+      [
+        -8.11144,
+        -34.90721
+      ],
+      [
+        -8.107312,
+        -34.906692
+      ]
+    ],
+    "confirmacoes": 37
+  },
+  {
+    "id": "ae11",
+    "nome": "Rua Real da Torre",
+    "bairroId": "boa-viagem",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.135324,
+        -34.898135
+      ],
+      [
+        -8.13275,
+        -34.896995
+      ]
+    ],
+    "confirmacoes": 11
+  },
+  {
+    "id": "ae12",
+    "nome": "Av. Recife",
+    "bairroId": "casa-forte",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.040909,
+        -34.927756
+      ],
+      [
+        -8.03873,
+        -34.928341
+      ]
+    ],
+    "confirmacoes": 2
+  },
+  {
+    "id": "ae13",
+    "nome": "Rua José Bonifácio",
+    "bairroId": "gracas",
+    "nivel": "muito_escura",
+    "pontos": [
+      [
+        -8.045789,
+        -34.898199
+      ],
+      [
+        -8.043732,
+        -34.896547
+      ]
+    ],
+    "confirmacoes": 39
+  },
+  {
+    "id": "ae14",
+    "nome": "Av. Abdias de Carvalho",
+    "bairroId": "boa-vista",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.051969,
+        -34.892581
+      ],
+      [
+        -8.049163,
+        -34.889479
+      ]
+    ],
+    "confirmacoes": 27
+  },
+  {
+    "id": "ae15",
+    "nome": "Rua da Concórdia",
+    "bairroId": "santo-amaro",
+    "nivel": "pouca",
+    "pontos": [
+      [
+        -8.052993,
+        -34.881839
+      ],
+      [
+        -8.050324,
+        -34.883054
+      ]
+    ],
+    "confirmacoes": 26
+  }
+]

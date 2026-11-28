@@ -1,0 +1,272 @@
+[
+  {
+    "id": "n1",
+    "bairroId": "boa-viagem",
+    "titulo": "Furtos de celular caem 15% em Boa Viagem após reforço policial",
+    "resumo": "Notícia fictícia de demonstração sobre Boa Viagem. Furtos de celular caem 15% em Boa Viagem após reforço policial. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Blog do Bairro (exemplo)",
+    "data": "2026-11-16T13:23:50.246Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n2",
+    "bairroId": "casa-forte",
+    "titulo": "Moradores de Casa Forte pedem mais iluminação em praças do bairro",
+    "resumo": "Notícia fictícia de demonstração sobre Casa Forte. Moradores de Casa Forte pedem mais iluminação em praças do bairro. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Blog do Bairro (exemplo)",
+    "data": "2026-11-19T09:39:06.306Z",
+    "categoria": "iluminacao"
+  },
+  {
+    "id": "n3",
+    "bairroId": "gracas",
+    "titulo": "Graças: comércio local cria rede de vizinhos vigilantes",
+    "resumo": "Notícia fictícia de demonstração sobre Graças. Graças: comércio local cria rede de vizinhos vigilantes. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Diário de Pernambuco (exemplo)",
+    "data": "2026-11-10T13:15:23.110Z",
+    "categoria": "comunidade"
+  },
+  {
+    "id": "n4",
+    "bairroId": "boa-vista",
+    "titulo": "Assaltos a ônibus preocupam quem passa por Boa Vista à noite",
+    "resumo": "Notícia fictícia de demonstração sobre Boa Vista. Assaltos a ônibus preocupam quem passa por Boa Vista à noite. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Diário de Pernambuco (exemplo)",
+    "data": "2026-11-21T23:21:24.284Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n5",
+    "bairroId": "santo-amaro",
+    "titulo": "Prefeitura anuncia novas câmeras de monitoramento em Santo Amaro",
+    "resumo": "Notícia fictícia de demonstração sobre Santo Amaro. Prefeitura anuncia novas câmeras de monitoramento em Santo Amaro. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-20T17:28:11.255Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n6",
+    "bairroId": "pina",
+    "titulo": "Alagamentos frequentes em Pina voltam a ser discutidos na Câmara",
+    "resumo": "Notícia fictícia de demonstração sobre Pina. Alagamentos frequentes em Pina voltam a ser discutidos na Câmara. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-09T18:17:56.117Z",
+    "categoria": "transito"
+  },
+  {
+    "id": "n7",
+    "bairroId": "madalena",
+    "titulo": "Mutirão trocou 40 lâmpadas de postes em Madalena neste mês",
+    "resumo": "Notícia fictícia de demonstração sobre Madalena. Mutirão trocou 40 lâmpadas de postes em Madalena neste mês. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Blog do Bairro (exemplo)",
+    "data": "2026-11-23T07:41:55.864Z",
+    "categoria": "iluminacao"
+  },
+  {
+    "id": "n8",
+    "bairroId": "varzea",
+    "titulo": "Grupo de corrida de Várzea cria rotas seguras em grupo à noite",
+    "resumo": "Notícia fictícia de demonstração sobre Várzea. Grupo de corrida de Várzea cria rotas seguras em grupo à noite. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "TV Local (exemplo)",
+    "data": "2026-11-09T04:37:15.180Z",
+    "categoria": "comunidade"
+  },
+  {
+    "id": "n9",
+    "bairroId": "espinheiro",
+    "titulo": "Furtos de celular caem 15% em Espinheiro após reforço policial",
+    "resumo": "Notícia fictícia de demonstração sobre Espinheiro. Furtos de celular caem 15% em Espinheiro após reforço policial. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Diário de Pernambuco (exemplo)",
+    "data": "2026-11-22T07:56:42.091Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n10",
+    "bairroId": "imbiribeira",
+    "titulo": "Moradores de Imbiribeira pedem mais iluminação em praças do bairro",
+    "resumo": "Notícia fictícia de demonstração sobre Imbiribeira. Moradores de Imbiribeira pedem mais iluminação em praças do bairro. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Diário de Pernambuco (exemplo)",
+    "data": "2026-11-24T16:28:32.904Z",
+    "categoria": "iluminacao"
+  },
+  {
+    "id": "n11",
+    "bairroId": "boa-viagem",
+    "titulo": "Boa Viagem: comércio local cria rede de vizinhos vigilantes",
+    "resumo": "Notícia fictícia de demonstração sobre Boa Viagem. Boa Viagem: comércio local cria rede de vizinhos vigilantes. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "TV Local (exemplo)",
+    "data": "2026-11-26T22:57:35.132Z",
+    "categoria": "comunidade"
+  },
+  {
+    "id": "n12",
+    "bairroId": "casa-forte",
+    "titulo": "Assaltos a ônibus preocupam quem passa por Casa Forte à noite",
+    "resumo": "Notícia fictícia de demonstração sobre Casa Forte. Assaltos a ônibus preocupam quem passa por Casa Forte à noite. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "TV Local (exemplo)",
+    "data": "2026-11-26T17:30:55.241Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n13",
+    "bairroId": "gracas",
+    "titulo": "Prefeitura anuncia novas câmeras de monitoramento em Graças",
+    "resumo": "Notícia fictícia de demonstração sobre Graças. Prefeitura anuncia novas câmeras de monitoramento em Graças. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-17T04:21:58.896Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n14",
+    "bairroId": "boa-vista",
+    "titulo": "Alagamentos frequentes em Boa Vista voltam a ser discutidos na Câmara",
+    "resumo": "Notícia fictícia de demonstração sobre Boa Vista. Alagamentos frequentes em Boa Vista voltam a ser discutidos na Câmara. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Diário de Pernambuco (exemplo)",
+    "data": "2026-11-16T07:04:51.249Z",
+    "categoria": "transito"
+  },
+  {
+    "id": "n15",
+    "bairroId": "santo-amaro",
+    "titulo": "Mutirão trocou 40 lâmpadas de postes em Santo Amaro neste mês",
+    "resumo": "Notícia fictícia de demonstração sobre Santo Amaro. Mutirão trocou 40 lâmpadas de postes em Santo Amaro neste mês. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Blog do Bairro (exemplo)",
+    "data": "2026-11-11T20:49:48.754Z",
+    "categoria": "iluminacao"
+  },
+  {
+    "id": "n16",
+    "bairroId": "pina",
+    "titulo": "Grupo de corrida de Pina cria rotas seguras em grupo à noite",
+    "resumo": "Notícia fictícia de demonstração sobre Pina. Grupo de corrida de Pina cria rotas seguras em grupo à noite. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "TV Local (exemplo)",
+    "data": "2026-11-14T22:40:34.671Z",
+    "categoria": "comunidade"
+  },
+  {
+    "id": "n17",
+    "bairroId": "madalena",
+    "titulo": "Furtos de celular caem 15% em Madalena após reforço policial",
+    "resumo": "Notícia fictícia de demonstração sobre Madalena. Furtos de celular caem 15% em Madalena após reforço policial. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "TV Local (exemplo)",
+    "data": "2026-11-21T21:02:01.194Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n18",
+    "bairroId": "varzea",
+    "titulo": "Moradores de Várzea pedem mais iluminação em praças do bairro",
+    "resumo": "Notícia fictícia de demonstração sobre Várzea. Moradores de Várzea pedem mais iluminação em praças do bairro. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Diário de Pernambuco (exemplo)",
+    "data": "2026-11-12T14:28:26.608Z",
+    "categoria": "iluminacao"
+  },
+  {
+    "id": "n19",
+    "bairroId": "espinheiro",
+    "titulo": "Espinheiro: comércio local cria rede de vizinhos vigilantes",
+    "resumo": "Notícia fictícia de demonstração sobre Espinheiro. Espinheiro: comércio local cria rede de vizinhos vigilantes. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Diário de Pernambuco (exemplo)",
+    "data": "2026-11-19T21:15:07.168Z",
+    "categoria": "comunidade"
+  },
+  {
+    "id": "n20",
+    "bairroId": "imbiribeira",
+    "titulo": "Assaltos a ônibus preocupam quem passa por Imbiribeira à noite",
+    "resumo": "Notícia fictícia de demonstração sobre Imbiribeira. Assaltos a ônibus preocupam quem passa por Imbiribeira à noite. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Blog do Bairro (exemplo)",
+    "data": "2026-11-25T04:28:36.343Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n21",
+    "bairroId": "santo-amaro",
+    "titulo": "Santo Amaro: associação de moradores instala câmeras comunitárias",
+    "resumo": "Notícia fictícia de demonstração sobre Santo Amaro. Santo Amaro: associação de moradores instala câmeras comunitárias. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-09T03:27:43.376Z",
+    "categoria": "comunidade"
+  },
+  {
+    "id": "n22",
+    "bairroId": "pina",
+    "titulo": "Furtos em paradas de ônibus de Pina caem após iluminação nova",
+    "resumo": "Notícia fictícia de demonstração sobre Pina. Furtos em paradas de ônibus de Pina caem após iluminação nova. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-28T05:43:58.929Z",
+    "categoria": "iluminacao"
+  },
+  {
+    "id": "n23",
+    "bairroId": "madalena",
+    "titulo": "Madalena recebe ronda escolar reforçada no horário de saída",
+    "resumo": "Notícia fictícia de demonstração sobre Madalena. Madalena recebe ronda escolar reforçada no horário de saída. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-09T14:54:55.565Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n24",
+    "bairroId": "varzea",
+    "titulo": "Comerciantes de Várzea criam botão de pânico compartilhado",
+    "resumo": "Notícia fictícia de demonstração sobre Várzea. Comerciantes de Várzea criam botão de pânico compartilhado. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-15T13:31:06.298Z",
+    "categoria": "comunidade"
+  },
+  {
+    "id": "n25",
+    "bairroId": "espinheiro",
+    "titulo": "Espinheiro: buracos e alagamentos seguem afetando ciclistas",
+    "resumo": "Notícia fictícia de demonstração sobre Espinheiro. Espinheiro: buracos e alagamentos seguem afetando ciclistas. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-17T04:33:00.035Z",
+    "categoria": "transito"
+  },
+  {
+    "id": "n26",
+    "bairroId": "imbiribeira",
+    "titulo": "Programa \"Rua Iluminada\" chega a mais trechos de Imbiribeira",
+    "resumo": "Notícia fictícia de demonstração sobre Imbiribeira. Programa \"Rua Iluminada\" chega a mais trechos de Imbiribeira. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-09T19:46:57.236Z",
+    "categoria": "iluminacao"
+  },
+  {
+    "id": "n27",
+    "bairroId": "boa-viagem",
+    "titulo": "Guardas civis ampliam patrulha a pé na orla de Boa Viagem",
+    "resumo": "Notícia fictícia de demonstração sobre Boa Viagem. Guardas civis ampliam patrulha a pé na orla de Boa Viagem. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-20T08:26:24.214Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n28",
+    "bairroId": "casa-forte",
+    "titulo": "Casa Forte: estudantes criam mapa de rotas seguras para pedestres",
+    "resumo": "Notícia fictícia de demonstração sobre Casa Forte. Casa Forte: estudantes criam mapa de rotas seguras para pedestres. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-26T09:23:22.907Z",
+    "categoria": "comunidade"
+  },
+  {
+    "id": "n29",
+    "bairroId": "gracas",
+    "titulo": "Assaltos a entregadores preocupam moradores de Graças",
+    "resumo": "Notícia fictícia de demonstração sobre Graças. Assaltos a entregadores preocupam moradores de Graças. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-16T16:35:53.079Z",
+    "categoria": "seguranca"
+  },
+  {
+    "id": "n30",
+    "bairroId": "boa-vista",
+    "titulo": "Boa Vista: praça reformada volta a ter movimento à noite",
+    "resumo": "Notícia fictícia de demonstração sobre Boa Vista. Boa Vista: praça reformada volta a ter movimento à noite. Os dados usados neste protótipo não representam fatos reais.",
+    "fonte": "Jornal Comunitário (exemplo)",
+    "data": "2026-11-20T02:53:36.656Z",
+    "categoria": "comunidade"
+  }
+]

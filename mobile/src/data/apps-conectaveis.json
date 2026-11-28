@@ -1,0 +1,135 @@
+[
+  {
+    "id": "localizacao",
+    "nome": "Localização do celular",
+    "icone": "MapPin",
+    "cor": "#3A8E8C",
+    "aprende": "Onde você está e onde costuma ir",
+    "acessa": [
+      "Sua localização em tempo real",
+      "Locais onde você passa mais tempo"
+    ],
+    "naoAcessa": [
+      "Conversas e conteúdo de outros apps"
+    ],
+    "resumo": "Monitoramento em segundo plano ativado",
+    "recomendado": true,
+    "pontos": 25
+  },
+  {
+    "id": "google-maps",
+    "nome": "Google Maps",
+    "icone": "Map",
+    "cor": "#5B7DB1",
+    "aprende": "Histórico de lugares e trajetos",
+    "acessa": [
+      "Linha do tempo de lugares",
+      "Trajetos frequentes"
+    ],
+    "naoAcessa": [
+      "Buscas privadas",
+      "Dados de pagamento"
+    ],
+    "resumo": "Linha do tempo dos últimos 90 dias importada",
+    "pontos": 15
+  },
+  {
+    "id": "waze",
+    "nome": "Waze",
+    "icone": "Navigation",
+    "cor": "#5B7DB1",
+    "aprende": "Rotas favoritas, casa e trabalho",
+    "acessa": [
+      "Rotas favoritas",
+      "Endereços de casa e trabalho",
+      "Trajetos frequentes"
+    ],
+    "naoAcessa": [
+      "Dados de pagamento"
+    ],
+    "resumo": "3 rotas frequentes encontradas · Casa e trabalho identificados",
+    "pontos": 15
+  },
+  {
+    "id": "uber",
+    "nome": "Uber / 99",
+    "icone": "Car",
+    "cor": "#2F3437",
+    "aprende": "Viagens, origens e destinos frequentes",
+    "acessa": [
+      "Histórico de viagens",
+      "Viagem em andamento",
+      "Locais salvos"
+    ],
+    "naoAcessa": [
+      "Dados de pagamento",
+      "Contatos do motorista"
+    ],
+    "resumo": "42 viagens analisadas · Destino mais comum: Boa Viagem",
+    "pontos": 15
+  },
+  {
+    "id": "agenda",
+    "nome": "Google Agenda",
+    "icone": "Calendar",
+    "cor": "#5B7DB1",
+    "aprende": "Compromissos, locais e horários",
+    "acessa": [
+      "Compromissos com local e horário",
+      "Eventos recorrentes"
+    ],
+    "naoAcessa": [
+      "Descrições privadas de eventos"
+    ],
+    "resumo": "8 compromissos recorrentes encontrados",
+    "pontos": 15
+  },
+  {
+    "id": "whatsapp",
+    "nome": "WhatsApp",
+    "icone": "MessageCircle",
+    "cor": "#3A8E8C",
+    "aprende": "Canal para alertar seus contatos e sinais de atividade",
+    "acessa": [
+      "Envio de alertas e localização aos seus contatos",
+      "Sinal de que você está usando o celular"
+    ],
+    "naoAcessa": [
+      "Conteúdo das suas mensagens"
+    ],
+    "resumo": "Pronto para enviar alertas aos seus contatos",
+    "pontos": 10
+  },
+  {
+    "id": "saude",
+    "nome": "Smartwatch / Saúde",
+    "icone": "HeartPulse",
+    "cor": "#E07A5F",
+    "aprende": "Batimentos, quedas e movimento",
+    "acessa": [
+      "Batimentos cardíacos",
+      "Detecção de queda",
+      "Dados de movimento"
+    ],
+    "naoAcessa": [
+      "Histórico médico completo"
+    ],
+    "resumo": "Detecção de queda e batimentos ativados",
+    "pontos": 5
+  },
+  {
+    "id": "contatos",
+    "nome": "Contatos do celular",
+    "icone": "Users",
+    "cor": "#7A8085",
+    "aprende": "Facilita cadastrar seus contatos de segurança",
+    "acessa": [
+      "Lista de contatos para você escolher"
+    ],
+    "naoAcessa": [
+      "Mensagens ou ligações"
+    ],
+    "resumo": "128 contatos disponíveis para seleção",
+    "pontos": 5
+  }
+]

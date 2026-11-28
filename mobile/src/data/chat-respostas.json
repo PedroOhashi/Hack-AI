@@ -1,0 +1,46 @@
+[
+  {
+    "intencao": "risco_bairro",
+    "palavrasChave": [
+      "como está",
+      "criminalidade",
+      "perigoso",
+      "seguro",
+      "risco"
+    ],
+    "modelo": "Em {bairro}, o risco agora é {risco}. Nas últimas 24h foram {n} relatos na região. Se quiser, posso sugerir uma rota mais segura."
+  },
+  {
+    "intencao": "rota_segura",
+    "palavrasChave": [
+      "rota",
+      "caminho",
+      "como chegar",
+      "ir para"
+    ],
+    "modelo": "A rota mais segura até {destino} agora evita {trecho}, que tem relatos de pouca iluminação. São cerca de {tempo} a mais, mas por vias mais movimentadas."
+  },
+  {
+    "intencao": "resumo_dia",
+    "palavrasChave": [
+      "como foi meu dia",
+      "resumo",
+      "hoje"
+    ],
+    "modelo": "Hoje sua rotina está dentro do padrão: trabalho no horário habitual e trajeto normal. Nenhum alerta ativo perto de você. 💚"
+  },
+  {
+    "intencao": "estou_bem",
+    "palavrasChave": [
+      "estou bem",
+      "tudo bem",
+      "tô bem"
+    ],
+    "modelo": "Que bom! Check-in registrado. Continuo de olho na sua rota."
+  },
+  {
+    "intencao": "padrao",
+    "palavrasChave": [],
+    "modelo": "Só consigo responder sobre segurança, sua rotina e a sua região. Posso te dizer como está um bairro ou sugerir rotas mais seguras. 😊"
+  }
+]
