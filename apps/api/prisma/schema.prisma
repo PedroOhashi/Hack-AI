@@ -1,0 +1,165 @@
+// Modelo de dados — Mensagem 1 (fundação e configuração inicial).
+// Conceitos do glossário: Usuário, Persona, Contato principal, Contato de
+// emergência, Palavra-gatilho, PIN normal, PIN de coação, Evento.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Usuário: a pessoa protegida, dona da conta.
+model User {
+  id                    String    @id @default(uuid())
+  phone                 String    @unique
+  name                  String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  deletedAt             DateTime? @map("deleted_at")
+  onboardingCompletedAt DateTime? @map("onboarding_completed_at")
+
+  pins              UserPins?
+  consents          Consent[]
+  personas          Persona[]
+  triggerPhrases    TriggerPhrase[]
+  codedAnswers      CodedAnswers?
+  emergencyContacts EmergencyContact[]
+  events            Event[]
+  refreshTokens     RefreshToken[]
+
+  @@map("users")
+}
+
+// Códigos OTP de login (enviados por SMS).
+model OtpCode {
+  id         String    @id @default(uuid())
+  phone      String
+  codeHash   String    @map("code_hash")
+  expiresAt  DateTime  @map("expires_at")
+  attempts   Int       @default(0)
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@index([phone])
+  @@map("otp_codes")
+}
+
+// Refresh tokens opacos (hash no banco, nunca o token em si).
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  tokenHash String    @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tokenHash])
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+// PIN normal + PIN de coação — somente hashes.
+model UserPins {
+  userId         String    @id @map("user_id")
+  pinNormalHash  String    @map("pin_normal_hash")
+  pinDuressHash  String    @map("pin_duress_hash")
+  failedAttempts Int       @default(0) @map("failed_attempts")
+  lockedUntil    DateTime? @map("locked_until")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_pins")
+}
+
+// Consentimentos do onboarding (um por tipo por usuário).
+model Consent {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  type      String
+  granted   Boolean
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, type])
+  @@map("consents")
+}
+
+// Persona: "contato falso" interpretado pela IA.
+model Persona {
+  id            String   @id @default(uuid())
+  userId        String   @map("user_id")
+  displayName   String   @map("display_name")
+  relation      String
+  speechStyle   String   @map("speech_style")
+  voiceGender   String   @map("voice_gender")
+  photoUrl      String?  @map("photo_url")
+  isMainContact Boolean  @default(false) @map("is_main_contact")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("personas")
+}
+
+// Palavra-gatilho: frase que eleva o risco imediatamente.
+model TriggerPhrase {
+  id               String   @id @default(uuid())
+  userId           String   @map("user_id")
+  phrase           String
+  normalizedPhrase String   @map("normalized_phrase")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, normalizedPhrase])
+  @@map("trigger_phrases")
+}
+
+// Códigos de sim/não combinados ("comprei pão" = estou bem etc.).
+model CodedAnswers {
+  userId         String   @id @map("user_id")
+  phraseImOk     String?  @map("phrase_im_ok")
+  phraseNeedHelp String?  @map("phrase_need_help")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("coded_answers")
+}
+
+// Contato de emergência: pessoa real que recebe SMS de alerta (pode não ter o app).
+model EmergencyContact {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  name      String
+  phone     String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("emergency_contacts")
+}
+
+// Log geral de eventos (DURESS_PIN_USED, logins, etc.).
+model Event {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  phone     String?
+  type      String
+  payload   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@map("events")
+}
