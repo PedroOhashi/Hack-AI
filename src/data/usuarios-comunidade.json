@@ -1,0 +1,122 @@
+[
+  {
+    "id": "u1",
+    "nome": "Marcos Vinícius",
+    "bairro": "Boa Viagem",
+    "reputacao": 87,
+    "relatosFeitos": 17,
+    "selo": "Colaborador confiável"
+  },
+  {
+    "id": "u2",
+    "nome": "Juliana Paiva",
+    "bairro": "Casa Forte",
+    "reputacao": 85,
+    "relatosFeitos": 14,
+    "selo": "Colaborador confiável"
+  },
+  {
+    "id": "u3",
+    "nome": "Rafael Souza",
+    "bairro": "Graças",
+    "reputacao": 91,
+    "relatosFeitos": 60,
+    "selo": "Colaborador confiável"
+  },
+  {
+    "id": "u4",
+    "nome": "Camila Torres",
+    "bairro": "Boa Vista",
+    "reputacao": 52,
+    "relatosFeitos": 77,
+    "selo": "Guardião da rua"
+  },
+  {
+    "id": "u5",
+    "nome": "Pedro Henrique",
+    "bairro": "Santo Amaro",
+    "reputacao": 62,
+    "relatosFeitos": 65,
+    "selo": "Olho atento"
+  },
+  {
+    "id": "u6",
+    "nome": "Beatriz Lima",
+    "bairro": "Pina",
+    "reputacao": 41,
+    "relatosFeitos": 81,
+    "selo": "Vizinho presente"
+  },
+  {
+    "id": "u7",
+    "nome": "Thiago Nunes",
+    "bairro": "Madalena",
+    "reputacao": 81,
+    "relatosFeitos": 61,
+    "selo": "Guardião da rua"
+  },
+  {
+    "id": "u8",
+    "nome": "Larissa Melo",
+    "bairro": "Várzea",
+    "reputacao": 42,
+    "relatosFeitos": 77,
+    "selo": "Olho atento"
+  },
+  {
+    "id": "u9",
+    "nome": "Felipe Barros",
+    "bairro": "Espinheiro",
+    "reputacao": 49,
+    "relatosFeitos": 36,
+    "selo": "Guardião da rua"
+  },
+  {
+    "id": "u10",
+    "nome": "Renata Cunha",
+    "bairro": "Imbiribeira",
+    "reputacao": 72,
+    "relatosFeitos": 80,
+    "selo": "Guardião da rua"
+  },
+  {
+    "id": "u11",
+    "nome": "Gustavo Rocha",
+    "bairro": "Boa Viagem",
+    "reputacao": 62,
+    "relatosFeitos": 80,
+    "selo": "Vizinho presente"
+  },
+  {
+    "id": "u12",
+    "nome": "Aline Freitas",
+    "bairro": "Casa Forte",
+    "reputacao": 49,
+    "relatosFeitos": 30,
+    "selo": "Guardião da rua"
+  },
+  {
+    "id": "u13",
+    "nome": "Bruno Cavalcanti",
+    "bairro": "Graças",
+    "reputacao": 63,
+    "relatosFeitos": 12,
+    "selo": "Colaborador confiável"
+  },
+  {
+    "id": "u14",
+    "nome": "Patrícia Gomes",
+    "bairro": "Boa Vista",
+    "reputacao": 76,
+    "relatosFeitos": 32,
+    "selo": "Vizinho presente"
+  },
+  {
+    "id": "u15",
+    "nome": "Diego Almeida",
+    "bairro": "Santo Amaro",
+    "reputacao": 88,
+    "relatosFeitos": 14,
+    "selo": "Olho atento"
+  }
+]

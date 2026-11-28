@@ -1,0 +1,98 @@
+[
+  {
+    "id": "r1",
+    "nome": "Casa → Trabalho",
+    "meio": "carro",
+    "horarioHabitual": "08:15",
+    "duracaoMin": 22,
+    "pontos": [
+      [
+        -8.0412,
+        -34.9005
+      ],
+      [
+        -8.0455,
+        -34.897
+      ],
+      [
+        -8.052,
+        -34.893
+      ],
+      [
+        -8.0601,
+        -34.888
+      ]
+    ]
+  },
+  {
+    "id": "r2",
+    "nome": "Trabalho → Academia",
+    "meio": "carro",
+    "horarioHabitual": "18:05",
+    "duracaoMin": 18,
+    "pontos": [
+      [
+        -8.0601,
+        -34.888
+      ],
+      [
+        -8.052,
+        -34.893
+      ],
+      [
+        -8.044,
+        -34.896
+      ],
+      [
+        -8.038,
+        -34.8985
+      ]
+    ]
+  },
+  {
+    "id": "r3",
+    "nome": "Trabalho → Faculdade",
+    "meio": "onibus",
+    "horarioHabitual": "18:20",
+    "duracaoMin": 45,
+    "pontos": [
+      [
+        -8.0601,
+        -34.888
+      ],
+      [
+        -8.065,
+        -34.905
+      ],
+      [
+        -8.058,
+        -34.93
+      ],
+      [
+        -8.049,
+        -34.951
+      ]
+    ]
+  },
+  {
+    "id": "r4",
+    "nome": "Academia → Casa",
+    "meio": "a_pe",
+    "horarioHabitual": "19:35",
+    "duracaoMin": 9,
+    "pontos": [
+      [
+        -8.038,
+        -34.8985
+      ],
+      [
+        -8.0395,
+        -34.8995
+      ],
+      [
+        -8.0412,
+        -34.9005
+      ]
+    ]
+  }
+]

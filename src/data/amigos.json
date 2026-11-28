@@ -1,0 +1,114 @@
+{
+  "amigos": [
+    {
+      "id": "am1",
+      "nome": "Lucas Andrade",
+      "foto": null,
+      "lat": -8.045082,
+      "lng": -34.901354,
+      "ultimaAtualizacao": "2026-11-28T15:27:11.381Z",
+      "bateria": 46,
+      "compartilhando": "sempre",
+      "status": "em_movimento",
+      "bairro": "Boa Vista"
+    },
+    {
+      "id": "am2",
+      "nome": "Bia Santana",
+      "foto": null,
+      "lat": -8.044012,
+      "lng": -34.893266,
+      "ultimaAtualizacao": "2026-11-28T14:03:02.900Z",
+      "bateria": 72,
+      "compartilhando": "sempre",
+      "status": "no_trabalho",
+      "bairro": "Santo Amaro"
+    },
+    {
+      "id": "am3",
+      "nome": "Carlos Menezes",
+      "foto": null,
+      "lat": -8.050314,
+      "lng": -34.901321,
+      "ultimaAtualizacao": "2026-11-28T14:22:27.448Z",
+      "bateria": 54,
+      "compartilhando": "temporario",
+      "status": "em_casa",
+      "bairro": "Pina"
+    },
+    {
+      "id": "am4",
+      "nome": "Fernanda Lins",
+      "foto": null,
+      "lat": -8.044158,
+      "lng": -34.897402,
+      "ultimaAtualizacao": "2026-11-28T12:59:00.008Z",
+      "bateria": 38,
+      "compartilhando": "pausado",
+      "status": "em_movimento",
+      "bairro": "Boa Viagem"
+    },
+    {
+      "id": "am5",
+      "nome": "Rodrigo Sales",
+      "foto": null,
+      "lat": -8.044141,
+      "lng": -34.904449,
+      "ultimaAtualizacao": "2026-11-28T11:07:05.651Z",
+      "bateria": 30,
+      "compartilhando": "temporario",
+      "status": "offline",
+      "bairro": "Graças"
+    },
+    {
+      "id": "am6",
+      "nome": "Mariana Coutinho",
+      "foto": null,
+      "lat": -8.043312,
+      "lng": -34.89807,
+      "ultimaAtualizacao": "2026-11-28T14:01:00.145Z",
+      "bateria": 87,
+      "compartilhando": "temporario",
+      "status": "em_casa",
+      "bairro": "Graças"
+    },
+    {
+      "id": "am7",
+      "nome": "Igor Tavares",
+      "foto": null,
+      "lat": -8.057062,
+      "lng": -34.907479,
+      "ultimaAtualizacao": "2026-11-28T10:54:30.174Z",
+      "bateria": 75,
+      "compartilhando": "sempre",
+      "status": "no_trabalho",
+      "bairro": "Pina"
+    },
+    {
+      "id": "am8",
+      "nome": "Paula Vasconcelos",
+      "foto": null,
+      "lat": -8.051361,
+      "lng": -34.905555,
+      "ultimaAtualizacao": "2026-11-28T14:17:54.368Z",
+      "bateria": 71,
+      "compartilhando": "sempre",
+      "status": "em_movimento",
+      "bairro": "Santo Amaro"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "p1",
+      "nome": "Sofia Ribeiro",
+      "bairro": "Espinheiro",
+      "dataHora": "2026-11-27T16:03:11.349Z"
+    },
+    {
+      "id": "p2",
+      "nome": "André Monteiro",
+      "bairro": "Pina",
+      "dataHora": "2026-11-25T16:03:11.349Z"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "nome": "Ana",
+  "sobrenome": "Ferreira",
+  "telefone": "(81) 99999-1234",
+  "bairroCasa": "Graças",
+  "enderecoCasa": "Rua Amélia, Graças",
+  "casa": {
+    "lat": -8.0412,
+    "lng": -34.9005
+  },
+  "bairroTrabalho": "Boa Vista",
+  "enderecoTrabalho": "Av. Conde da Boa Vista, Boa Vista",
+  "trabalho": {
+    "lat": -8.0601,
+    "lng": -34.888
+  }
+}
