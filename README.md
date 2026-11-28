@@ -19,7 +19,7 @@
 5. [Ferramentas, Modelos e APIs Utilizadas](#5-ferramentas-modelos-e-apis-utilizadas)
 6. [Arquitetura e Estrutura do Monorepo](#6-arquitetura-e-estrutura-do-monorepo)
 7. [Exemplos de Utilização Real do Código](#7-exemplos-de-utilização-real-do-código)
-8. [Como Rodar Localmente](#8-como-rodar-localmente)
+8. [Passo a Passo para Testar (Do Zero — Guia para Jurados)](#8-passo-a-passo-para-testar-do-zero--guia-para-jurados)
 9. [Referência Completa de Endpoints da API](#9-referência-completa-de-endpoints-da-api)
 10. [Comandos do Dia a Dia e Testes](#10-comandos-do-dia-a-dia-e-testes)
 
@@ -418,53 +418,123 @@ async deleteMe(@UserId() userId: string) {
 
 ---
 
-## 8. Como Rodar Localmente
+## 8. Passo a Passo para Testar (Do Zero — Guia para Jurados)
 
-### Pré-requisitos
+> **Sem chaves pagas obrigatórias:** o projeto roda **100% localmente** com os valores padrão de `.env.example`. Em desenvolvimento (`SMS_PROVIDER=console`), o código OTP do login é exibido diretamente no terminal da API — não é preciso criar conta na Twilio para testar.
 
-| Ferramenta | Como instalar | Para quê |
+### 8.1 Pré-requisitos
+
+| Ferramenta | Versão / Como instalar | Obrigatória? |
 |---|---|---|
-| Node.js 20+ | `brew install node` ou https://nodejs.org | API, mobile e scripts |
-| Docker Desktop | https://www.docker.com/products/docker-desktop/ | PostgreSQL (PostGIS) + Redis |
-| Xcode Command Line Tools (macOS) | `xcode-select --install` | Compilar dependências nativas |
-| Expo Go (opcional) | App Store / Play Store no celular | Abrir o app nesta etapa sem build nativo |
+| **Git** | https://git-scm.com | Sim |
+| **Node.js + npm** | **20+** (`brew install node` ou https://nodejs.org) | Sim |
+| **Docker Desktop** | https://www.docker.com/products/docker-desktop/ (precisa estar aberto/rodando) | Sim (sobe PostgreSQL/PostGIS + Redis) |
+| **Expo Go** (celular) ou Emulador iOS/Android | App Store / Play Store | Opcional (para testar o app mobile visualmente; também é possível testar toda a API via `curl` ou `npm run test`) |
 
-### Primeira execução (passo a passo)
+### 8.2 Clonar, instalar e configurar do zero
+
+Execute os comandos abaixo na ordem em um terminal:
 
 ```bash
-# 1. Instalar dependências de todos os workspaces
+# 1. Clonar o repositório e entrar na pasta
+git clone https://github.com/PedroOhashi/Hack-AI.git
+cd Hack-AI
+
+# 2. Instalar dependências de todos os workspaces (api, mobile e shared)
 npm install
 
-# 2. Criar os arquivos de ambiente
-cp .env.example .env                   # variáveis da API (raiz)
-cp apps/api/.env.example apps/api/.env # usado pelo Prisma CLI
+# 3. Criar os dois arquivos de variáveis de ambiente a partir dos exemplos
+cp .env.example .env                    # lido pela API (fallback da raiz)
+cp apps/api/.env.example apps/api/.env  # lido pela API e pelo Prisma CLI
 
-# 3. Subir PostgreSQL (com PostGIS) e Redis
+# 4. Subir PostgreSQL 16 (com PostGIS) e Redis 7 via Docker Compose
 npm run db:up
 
-# 4. Compilar o pacote compartilhado (obrigatório antes de rodar API/app)
+# 5. Compilar o pacote compartilhado @hackai/shared (OBRIGATÓRIO antes de rodar API/app)
 npm run build --workspace packages/shared
 
-# 5. Aplicar as migrations do banco
+# 6. Gerar o Prisma Client e aplicar todas as migrations no banco
+npm run db:generate --workspace apps/api
 npm run db:migrate
 ```
 
-### Rodando a API e o App Mobile
+### 8.3 Variáveis de Ambiente
+
+Os arquivos `.env` (raiz) e `apps/api/.env` já vêm preenchidos com valores funcionais para execução local. Veja o papel de cada variável:
+
+| Variável | Arquivo | Valor Padrão (Local) | Obrigatória? | Descrição |
+|---|---|---|---|---|
+| `DATABASE_URL` | `.env` e `apps/api/.env` | `postgresql://hackai:hackai@localhost:5432/hackai` | **Sim** | Conexão com o PostgreSQL/PostGIS subido pelo `docker-compose.yml` |
+| `REDIS_URL` | `.env` e `apps/api/.env` | `redis://localhost:6379` | **Sim** | Conexão com o Redis (filas da escada de verificação) |
+| `API_PORT` | `.env` e `apps/api/.env` | `3000` | Não (padrão `3000`) | Porta HTTP da API NestJS |
+| `NODE_ENV` | `.env` e `apps/api/.env` | `development` | Não | Ambiente de execução (`development` / `production`) |
+| `JWT_ACCESS_SECRET` | `.env` e `apps/api/.env` | `troque-este-segredo-de-acesso` | **Sim** | Chave de assinatura do JWT de acesso (trocar em produção) |
+| `JWT_REFRESH_SECRET` | `.env` e `apps/api/.env` | `troque-este-segredo-de-refresh` | **Sim** | Chave de assinatura do refresh token (trocar em produção) |
+| `JWT_ACCESS_TTL` | `.env` e `apps/api/.env` | `15m` | Não | Expiração do access token |
+| `JWT_REFRESH_TTL` | `.env` e `apps/api/.env` | `30d` | Não | Expiração do refresh token |
+| `OTP_TTL_SECONDS` | `.env` e `apps/api/.env` | `300` | Não | Validade do código OTP (em segundos) |
+| `OTP_MAX_ATTEMPTS` | `.env` e `apps/api/.env` | `5` | Não | Máximo de tentativas erradas antes de invalidar o OTP |
+| `SMS_PROVIDER` | `.env` e `apps/api/.env` | `console` | **Sim** | `console` (imprime o OTP no terminal — recomendado para avaliação) ou `twilio` |
+| `TWILIO_ACCOUNT_SID` | `.env` | *(vazio)* | Apenas se `SMS_PROVIDER=twilio` | SID da conta Twilio |
+| `TWILIO_AUTH_TOKEN` | `.env` | *(vazio)* | Apenas se `SMS_PROVIDER=twilio` | Token da API Twilio |
+| `TWILIO_FROM_NUMBER` | `.env` | *(vazio)* | Apenas se `SMS_PROVIDER=twilio` | Número remetente Twilio em formato E.164 |
+| `PIN_MAX_ATTEMPTS` | `.env` e `apps/api/.env` | `5` | Não | Tentativas erradas de PIN antes do bloqueio temporário (`HTTP 429`) |
+| `PIN_LOCKOUT_SECONDS` | `.env` e `apps/api/.env` | `300` | Não | Duração do bloqueio de PIN em segundos |
+| `EXPO_PUBLIC_API_URL` | Terminal (Mobile) | *(detecção automática do IP local)* | Opcional | Sobrescreve a URL da API no app mobile (ex.: `http://192.168.1.10:3000`) |
+
+### 8.4 Iniciar a API e o App Mobile
+
+Abra **dois terminais** na raiz do projeto (`Hack-AI/`):
 
 ```bash
-# Terminal 1 — API NestJS (http://localhost:3000)
-# Em dev (SMS_PROVIDER=console), o código OTP aparece no log como [SMS → +55...]
+# Terminal 1 — Subir a API NestJS
 npm run dev:api
+# Aguarde a mensagem: "API ouvindo em http://localhost:3000"
+```
 
-# Terminal 2 — App Expo (React Native)
+```bash
+# Terminal 2 — Subir o App Mobile (Expo)
 npm run dev:mobile
 ```
 
-- **Celular físico:** abra o Expo Go e escaneie o QR code (computador e celular na mesma rede Wi-Fi; o app descobre o IP automaticamente).
-- **Emulador/Simulador:** pressione `a` (Android) ou `i` (iOS) no terminal do Expo.
-- **API em outro host:** `EXPO_PUBLIC_API_URL=http://192.168.1.10:3000 npm run dev:mobile`.
+No Terminal 2 (Expo DevTools), escolha como abrir o app:
+- **Celular físico (mais rápido):** instale o **Expo Go**, conecte celular e computador na mesma rede Wi-Fi e escaneie o QR code.
+- **Emulador/Simulador:** pressione `a` (Android) ou `i` (iOS).
+- **Web (navegador):** pressione `w`.
+- Se o celular não encontrar a API automaticamente, rode: `EXPO_PUBLIC_API_URL=http://<IP_DA_SUA_MAQUINA>:3000 npm run dev:mobile`.
 
-> **Nota:** nas próximas etapas (localização em segundo plano, push VoIP e tela de chamada nativa), o app utilizará *development build* (`npx expo run:ios` / `eas build`), pois o Expo Go não inclui esses módulos nativos.
+### 8.5 Roteiro Guiado de Testes (3 formas de validar o projeto)
+
+#### Teste A — Validação automática (Testes Unitários e Tipagem)
+```bash
+npm run test       # Executa Vitest em apps/api e packages/shared
+npm run typecheck  # Valida tipos TypeScript em todos os workspaces
+```
+Os testes verificam automaticamente:
+- PIN normal e PIN de coação retornam resposta **idêntica** (`{ ok: true }`);
+- Apenas o PIN de coação registra o evento interno `DURESS_PIN_USED`;
+- Bloqueio `HTTP 429` após 5 tentativas incorretas de PIN;
+- Normalização de telefones brasileiros para E.164 e alerta de palavras-gatilho curtas.
+
+#### Teste B — Fluxo completo pelo App Mobile + Inspeção do Banco
+1. No app aberto, informe um telefone (ex.: `11999998888`) e toque para solicitar o código.
+2. Olhe o **Terminal 1 (API)** e copie o código de 6 dígitos impresso na linha `[SMS → +5511999998888]`.
+3. Digite o código no app e percorra as **10 telas do onboarding**: consentimentos LGPD, PIN normal (ex.: `1234`), PIN de coação (ex.: `9876`), criação de uma Persona (ex.: *"Mãe"*), escolha do contato principal, palavra-gatilho (ex.: *"esqueci a chave azul"*), respostas codificadas e contato de emergência.
+4. Na tela principal, acesse **Configurações** e digite o **PIN de coação (`9876`)** — observe que a tela desbloqueia **exatamente igual** ao PIN normal, sem nenhum alerta visual.
+5. Em um terceiro terminal, abra o Prisma Studio (`npm run db:studio`), acesse a tabela **`events`** e confirme que o evento **`DURESS_PIN_USED`** foi gravado silenciosamente no banco.
+6. Por fim, teste a **exclusão de conta (LGPD)** em Configurações e confirme no Prisma Studio que o usuário e todos os seus dados foram apagados.
+
+#### Teste C — Fluxo completo via Terminal (`curl`)
+Caso prefira testar o backend sem abrir o app mobile, basta executar os comandos prontos da [Seção 7 — Exemplo 1](#exemplo-1--fluxo-completo-de-onboarding-coação-silenciosa-e-lgpd-via-api-curl) com a API rodando em `http://localhost:3000`.
+
+### 8.6 Solução Rápida de Problemas (Troubleshooting)
+
+- **Erro ao rodar `npm run db:up`:** verifique se o Docker Desktop está aberto e se as portas `5432` (Postgres) ou `6379` (Redis) não estão ocupadas por outro serviço local.
+- **Erro `Cannot find module '@hackai/shared'`:** rode `npm run build --workspace packages/shared`.
+- **Erro `@prisma/client did not initialize yet`:** rode `npm run db:generate --workspace apps/api`.
+- **App no celular não conecta na API:** garanta que computador e celular estão na mesma rede Wi-Fi e informe o IP local via `EXPO_PUBLIC_API_URL=http://<SEU_IP>:3000 npm run dev:mobile`.
+
+> **Nota sobre build nativo:** nas próximas etapas do roadmap (localização em segundo plano, push VoIP e tela de chamada nativa), o app utilizará *development build* (`npx expo run:ios` / `eas build`), pois o Expo Go não inclui esses módulos nativos. Para toda a etapa atual, o Expo Go é suficiente.
 
 ---
 
